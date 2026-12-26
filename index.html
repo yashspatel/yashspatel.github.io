@@ -1,68 +1,161 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#09090b"/>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('yash-portfolio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
-  <meta name="description" content="Yash Patel — AI engineer building intelligent agents, LLM applications, and real-world automation. Explore the work and the mind behind it."/>
-  <title>Yash Patel — AI Engineer | Intelligent Experiences</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Patel, AI Engineer</title>
+<meta name="claude:search" content="A personal portfolio site for Yash Patel, an AI Engineer. Dark editorial design with serif headings, animated project demos, a swinging ID badge, a temperature control and a question box that searches the page. Includes five concept case studies on agents, RAG, evals, model routing and voice.">
+<meta name="description" content="Yash Patel is an AI Engineer in Ahmedabad, India, working on agents, retrieval, evals and model routing.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{const t=localStorage.getItem('p2-theme')||'dark';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;700;800&family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<main id="main">
-  <div class="cinema-viewport" data-scene-state="loading" aria-hidden="true"><picture class="workspace-fallback"><source media="(max-width:700px)" srcset="/workspace-fallback-mobile.webp"/><img src="/workspace-fallback-desktop.webp" alt="" width="1440" height="1000"/></picture><canvas id="workspace-canvas"></canvas><div class="cinema-vignette"></div></div>
-  <div class="scene-loading" role="status"><span id="scene-loading-text">ASSEMBLING THE WORKSPACE</span></div>
-  <div class="room-tools"><button id="motion-toggle" aria-label="Pause scene animation" aria-pressed="false">Ⅱ</button></div>
-  <aside class="journey-controls" aria-label="Guided experience controls"><span id="journey-status" role="status">GUIDED VIEW</span><button id="tour-toggle" aria-label="Pause guided tour">Pause <span>Ⅱ</span></button><button id="tour-stop">Explore freely <span>↗</span></button></aside>
-  <section class="room-intro" id="intro" aria-labelledby="intro-heading"><h1 id="intro-heading" class="sr-only">Yash here... AI Engineer</h1></section>
-  <section class="delegation-section" id="delegate" aria-label="Zoom into the workspace monitor"></section>
-  <section class="build-hero" id="agent-workspace" aria-labelledby="hero-heading" data-construction="complete">
-    <div class="workspace-bar"><a href="#intro" class="workspace-file"><span class="file-icon">⊞</span> yash.portfolio <span class="file-divider">/</span><span class="file-current">live canvas</span></a><div class="workspace-bar-right"><span class="collaborator-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="simulation-label">A COLLABORATIVE DESIGN SEQUENCE</span><button id="lamp-toggle" class="lamp-toggle" aria-label="Turn lamp on — light theme" aria-pressed="false"><svg viewBox="0 0 32 32" width="19" height="19" aria-hidden="true"><path d="M9 26h16M17 26V15m0 0-7-6 5-5 9 8-6 6-8-9m7 6 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="lamp-rays" d="m8 16-3 2m7 1-1 4m-6-11H2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>LAMP OFF</span></button></div></div>
-    <div class="build-stage">
-      <div class="design-guides" aria-hidden="true"><span class="guide guide-vertical guide-left"></span><span class="guide guide-vertical guide-right"></span><span class="guide guide-horizontal"></span><span class="guide-measure">1440 / RESPONSIVE CANVAS</span><span class="guide-plus guide-plus-a">+</span><span class="guide-plus guide-plus-b">+</span></div>
-      <header class="site-header">
-        <a class="builder-wordmark selectable" data-build="logo" href="#intro" aria-label="Yash Patel home">YASH<span>.</span></a>
-        <nav class="desktop-nav" aria-label="Main navigation"><a data-build="nav-home" href="#intro">Home</a><a data-build="nav-about" href="#about">About</a><a data-build="nav-projects" href="#work">Projects <span>05</span></a><a data-build="nav-skills" href="#skills">Skills</a><a data-build="nav-contact" href="#contact">Contact <span>↗</span></a></nav>
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
-      </header>
-      <nav id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#intro">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact ↗</a></nav>
-      <div class="hero-content">
-        <div class="hero-copy">
-          <p class="hero-eyebrow selectable" data-build="eyebrow"><span class="tiny-indicator"></span> YASH PATEL / AI ENGINEER & BUILDER</p>
-          <div class="hero-heading-wrap selectable" data-build="heading"><span class="selection-label" aria-hidden="true">TEXT / AUTO LAYOUT</span><h2 class="builder-heading" id="hero-heading" aria-label="Building intelligent experiences."><span class="live-text">BUILDING INTELLIGENT EXPERIENCES.</span></h2><i class="resize-handle handle-tl" aria-hidden="true"></i><i class="resize-handle handle-tr" aria-hidden="true"></i><i class="resize-handle handle-bl" aria-hidden="true"></i><i class="resize-handle handle-br" aria-hidden="true"></i></div>
-          <p class="hero-description selectable" data-build="description" aria-label="AI Engineer building intelligent agents, LLM applications, and real-world automation."><span class="live-text">AI Engineer building intelligent agents, LLM applications, and real-world automation.</span></p>
-          <div class="hero-ctas"><a class="button button-primary selectable" data-build="cta-primary" href="#work">Explore Projects <span>↗</span></a><a class="button button-outline selectable" data-build="cta-secondary" href="#contact">Get in Touch <span>↗</span></a></div>
-          <div class="hero-note selectable" data-build="hero-note"><span>IDEAS → SYSTEMS → IMPACT</span><span>BASED IN INDIA.<br>BUILDING FOR EVERYWHERE.</span></div>
-        </div>
-        <div class="hero-right">
-          <div class="preview-label"><span>IN THE WORKSHOP</span><span>01 / 05</span></div>
-          <article class="hero-project selectable" data-build="preview" aria-label="Featured project: Splitwise MCP Server"><span class="selection-label" aria-hidden="true">FRAME / PROJECT PREVIEW</span><div class="preview-top"><span class="preview-icon">↗</span><span>TOOLS FOR INTELLIGENCE</span><span class="preview-live">● MCP</span></div><div class="agent-diagram" aria-hidden="true"><div class="diagram-line line-a"></div><div class="diagram-line line-b"></div><div class="diagram-node node-human"><span>YOU</span><small>A simple request</small></div><div class="diagram-node node-agent"><span class="agent-symbol">✳</span><b>THE AGENT</b><small>Reason. Plan. Act.</small></div><div class="diagram-node node-tool"><span>↗</span><b>MCP</b><small>Useful tools</small></div><span class="diagram-signal signal-a"></span><span class="diagram-signal signal-b"></span></div><div class="preview-project-copy"><p>FEATURED BUILD / 2026 PORTFOLIO</p><h2>Splitwise<br>MCP Server<span>↗</span></h2><div class="preview-tags"><span>PYTHON</span><span>FASTMCP</span><span>LANGGRAPH</span></div></div><a class="preview-footer" href="https://github.com/yashspatel/splitwise-mcp-server" target="_blank" rel="noopener noreferrer"><span>FROM A CONVERSATION TO AN ACTION.</span><span>↗</span></a><i class="resize-handle handle-tl" aria-hidden="true"></i><i class="resize-handle handle-tr" aria-hidden="true"></i><i class="resize-handle handle-bl" aria-hidden="true"></i><i class="resize-handle handle-br" aria-hidden="true"></i><span class="size-label" aria-hidden="true">FRAME / FIT TO GRID</span></article>
-          <div class="build-tools" aria-hidden="true"><span>ACCENT</span><i class="swatch swatch-blue"></i><i class="swatch swatch-red" data-build="color-red"></i><span class="swatch-value">#EF4444</span></div>
-          <div class="corner-mark selectable" data-build="decoration" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M6 40h68M40 6v68M16 16l48 48M16 64l48-48" fill="none" stroke="currentColor" stroke-width="9"/></svg><span>ALWAYS<br>IN THE MAKING.</span></div>
-        </div>
-      </div>
-      <div class="cursor-layer" aria-hidden="true"></div>
-      <div class="construction-footer"><div class="build-status"><i></i><span id="construction-status" role="status" aria-live="polite">DESIGN COMPLETE.</span><span id="agent-count">4 AGENTS / ONE SHARED VISION</span></div><div class="animation-controls" aria-label="Introduction controls"><button id="pause-intro" aria-label="Pause introduction" hidden>Pause</button><button id="skip-intro" hidden>Skip Intro <span>↗</span></button><button id="replay-intro">Replay build <span>↻</span></button></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo" x="-12%" y="-50%" width="124%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter>
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M5.500 5.500l6.800 6.800M26.500 5.500l-6.800 6.800M16 21.500V27" fill="none" stroke="currentColor" stroke-width="2.800"/><path d="M16 10.200l5.800 5.800-5.800 5.800-5.800-5.800z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><circle cx="5" cy="5" r="3.500" fill="currentColor"/><circle cx="27" cy="5" r="3.500" fill="currentColor"/><circle cx="16" cy="27.800" r="3.500" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glass" viewBox="0 0 24 24"><path d="M16 16l4.5 4.5M17.5 11a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
+
+<header>
+  <div class="dock" id="dock">
+    <div id="panel" hidden></div>
+    <div class="bar" id="bar">
+      <div class="greet" id="greet" aria-hidden="true"></div>
+      <button class="tap" id="tap" aria-expanded="false" aria-controls="panel"><svg width="20" height="20"><use href="#logo"/></svg><span>Tap to explore</span></button>
+      <nav aria-label="Main"><i class="pill"></i><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><button id="more" aria-expanded="false" aria-controls="panel">More <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><a href="#contact" class="cta">Get in touch</a></nav>
     </div>
-    <div class="build-progress" aria-hidden="true"><span></span></div>
+    <button class="round" id="search" aria-label="Search the site"><svg width="19" height="19"><use href="#glass"/></svg></button>
+  </div>
+</header>
+<a class="logo" href="#top" aria-label="Yash Patel, back to top"><svg width="26" height="26"><use href="#logo"/></svg></a>
+
+<main id="top">
+<div class="frame">
+  <section class="hero" data-nav="#top">
+    <div class="top">
+      <div><h1 id="headline" aria-label="I build AI agents, from prompt to production"><span aria-hidden="true">I build AI agents,<br>from prompt to production</span></h1><p class="k">Remote · India · Open to work</p></div>
+      <button class="chip" id="chip" aria-label="Ask this site a question"><span class="lead"><b id="typed">Ask this site</b><small>Answers with a source</small></span><svg id="chip-art" viewBox="-150 -92 300 200" aria-hidden="true"></svg></button>
+    </div>
+    <div class="mid">
+      <div id="route">
+        <p class="k g-title">Ask the graph about me</p>
+        <div id="graph" role="group" aria-label="A graph that sends a question to the right part of this portfolio. Choose a node to ask about it."></div>
+        <div><form id="g-form"><input id="g-q" maxlength="120" autocomplete="off" aria-label="Ask anything about Yash" placeholder="Ask anything about me"><button aria-label="Run the graph"><svg width="18" height="18"><use href="#arrow"/></svg></button></form><p class="g-note">Keyword matching stands in for the JEV model here.</p></div>
+        <p id="g-ans"></p>
+      </div>
+      <p class="who"><span>AI Engineer</span><b>Yash <br>Patel</b></p>
+    </div>
+    <div class="strip">
+      <a href="#experience"><span class="k"><i style="--c:#38c793"></i>Now</span><b>Open to AI roles</b>Remote or Ahmedabad<svg class="go"><use href="#arrow"/></svg></a>
+      <a href="#work"><span class="k"><i style="--c:#ff7d4d"></i>Building</span><b>Curated work</b>Agents, retrieval, evals<svg class="go"><use href="#arrow"/></svg></a>
+      <a href="#writing"><span class="k"><i style="--c:#58c8e2"></i>Writing</span><b>Engineering notes</b>What works and what breaks<svg class="go"><use href="#arrow"/></svg></a>
+      <a href="#contact" class="reach"><span class="k"><i style="--c:#ff5f87"></i>Contact</span><span class="goo"><span class="blob" aria-hidden="true"><span class="body"></span><span class="bead"></span></span><span class="word">Get in touch</span><span class="tip" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></span></a>
+    </div>
   </section>
-  <div class="specialties"><span>AGENTIC AI</span><b>+</b><span>LLM APPLICATIONS</span><b>+</b><span>MCP INTEGRATIONS</span><b>+</b><span>REAL-WORLD AUTOMATION</span><b>+</b></div>
-  <section class="about section" id="about" aria-labelledby="about-heading"><div class="section-eyebrow reveal"><span>01 / THE MIND BEHIND THE BUILD</span><span>CURIOUS BY DEFAULT.</span></div><div class="about-grid"><div class="about-copy reveal"><h2 id="about-heading">THINK DEEPLY.<br>BUILD <span class="accent">USEFULLY.</span></h2><p>I’m Yash, an AI engineer connecting models, data, and the people who use them. I’m interested in what happens when intelligence leaves the notebook and starts doing useful work.</p><p>My work spans agentic workflows, MCP integrations, document understanding, computer vision, and cloud data pipelines. From studying big data in Canada to building software in India, the instinct is the same: learn something, build something, make it better.</p><a class="text-link" href="/resume.pdf" target="_blank" rel="noopener">The full story, in a PDF <span>↗</span></a></div><div class="about-photo reveal"><img src="/photos/yash-portrait.webp" alt="Yash Patel wearing a gray blazer and smiling outdoors" width="720" height="900" loading="lazy"/><div class="photo-caption"><span>YASH PATEL</span><span>HUMAN FIRST. BUILDER ALWAYS.</span></div><span class="photo-cross" aria-hidden="true">+</span></div></div></section>
-  <section class="work section" id="work" aria-labelledby="work-heading"><div class="section-eyebrow reveal"><span>02 / SELECTED BUILDS</span><span>LESS THEORY. MORE EXECUTION.</span></div><div class="section-heading reveal"><h2 id="work-heading">IDEAS THAT<br><span class="accent">BECAME THINGS.</span></h2><p>Agents, applications, and the<br>systems that connect them.</p></div><div class="featured-projects">
-    <article class="project project-featured reveal"><div class="project-art splitwise-art" aria-hidden="true"><span class="art-label">01 / TOOL-ENABLED INTELLIGENCE</span><div class="project-terminal"><div><span>● ● ●</span><span>splitwise_agent.py</span></div><p><span>you</span> Split dinner with the team.</p><hr/><p class="terminal-muted">agent / preparing expense</p><p>✓ Connected to MCP server</p><p>✓ Expense preview generated</p><strong>CONFIRM BEFORE EXECUTE <span>↗</span></strong><p class="terminal-muted">Safe actions. Shared expenses.</p></div><span class="art-cross">+</span></div><div class="project-heading"><span>01 / AGENTIC AI</span><a href="https://github.com/yashspatel/splitwise-mcp-server" target="_blank" rel="noopener noreferrer" aria-label="View Splitwise MCP Server on GitHub">↗</a></div><h3>Splitwise MCP Server</h3><p>A local MCP server connecting LLM agents to shared expenses, with preview-and-confirm gating before writes and reliable asynchronous execution.</p><div class="tags"><span>Python</span><span>FastMCP</span><span>LangGraph</span></div></article>
-    <article class="project project-featured reveal"><div class="project-art job-art" aria-hidden="true"><span class="art-label">02 / FULL-STACK INTELLIGENCE</span><div class="job-preview"><div class="job-header"><b>JOB PILOT<span>↗</span></b><span>YOUR NEXT CHAPTER.</span></div><div class="job-input">AI / ML Engineer <span>⌕</span></div><div><span>01</span><p><b>Discover.</b><small>Find roles that fit you.</small></p><span>↗</span></div><div><span>02</span><p><b>Match.</b><small>Your resume, in context.</small></p><span>◎</span></div><div><span>03</span><p><b>Track.</b><small>Every application in one place.</small></p><span>✓</span></div></div></div><div class="project-heading"><span>02 / AI APPLICATIONS</span><button class="detail-button" data-project="job" aria-label="Read JobPilot project notes">↗</button></div><h3>JobPilot</h3><p>AI-assisted job discovery, resume matching with TF-IDF and cosine similarity, and application tracking in one workflow, with search memory for job-specific guidance.</p><div class="tags"><span>FastAPI</span><span>React</span><span>OpenAI</span></div></article>
-    </div><div id="additional-projects" class="additional-projects" aria-label="More projects"></div><p class="project-note reveal">The next three builds are on the board. Detailed project notes are being prepared.</p></section>
-  <section class="skills section" id="skills" aria-labelledby="skills-heading"><div class="section-eyebrow reveal"><span>03 / THE TOOLKIT</span><span>GOOD TOOLS. THOUGHTFUL SYSTEMS.</span></div><div class="skills-layout"><h2 id="skills-heading" class="reveal">MY BUILDING<br><span class="accent">BLOCKS.</span></h2><div class="skill-groups"><div class="reveal"><span>01 / INTELLIGENCE</span><p>LangChain · LangGraph · MCP · RAG<br>LLM Applications · Agentic AI · Prompt Engineering</p></div><div class="reveal"><span>02 / ENGINEERING</span><p>Python · FastAPI · Flask · Django<br>PostgreSQL · Neo4j · FAISS · ChromaDB</p></div><div class="reveal"><span>03 / MODELS & INFRASTRUCTURE</span><p>PyTorch · TensorFlow · scikit-learn<br>AWS · Azure · GCP · Docker · CI/CD</p></div></div></div></section>
-  <section class="experience section" id="experience" aria-labelledby="experience-heading"><div class="section-eyebrow reveal"><span>04 / ALONG THE WAY</span><a href="/resume.pdf" target="_blank" rel="noopener">FULL RESUME ↗</a></div><h2 id="experience-heading" class="reveal">LEARNING<br><span class="accent">THROUGH DOING.</span></h2><div class="experience-list"><article class="experience-row reveal"><span>SEP 2023 — JAN 2024</span><div><h3>Data Scientist</h3><p>Enkiube Technologies Inc. <span>· Toronto, Canada</span></p><p>Built document-understanding and LLM question-generation pipelines. Managed 5,000+ labeled images, helping improve model accuracy from 60% to 85%.</p></div><span>01</span></article><article class="experience-row reveal"><span>MAY 2023 — AUG 2023</span><div><h3>Data Engineer Associate</h3><p>Lambton College <span>· Mississauga, Canada</span></p><p>Built an end-to-end AWS ETL pipeline with cleaning and validation, plus Power BI dashboards that made the results useful to stakeholders.</p></div><span>02</span></article><article class="experience-row reveal"><span>SEP 2020 — MAY 2021</span><div><h3>Machine Learning Engineer</h3><p>Amkay Software Solutions <span>· Ahmedabad, India</span></p><p>Developed receipt extraction with TensorFlow and OCR. Led a five-person CRM team, owning backend architecture and four-tier access control.</p></div><span>03</span></article></div><div class="education reveal"><span>THE FOUNDATIONS</span><div><h3>Big Data Analytics</h3><p>Postgraduate Diploma · Lambton College, Canada</p></div><div><h3>Information Technology</h3><p>Bachelor of Engineering · Gujarat Technological University</p></div></div></section>
-  <section class="contact section" id="contact" aria-labelledby="contact-heading"><div class="section-eyebrow reveal"><span>05 / MAKE THE NEXT MOVE</span><span>THE CANVAS IS OPEN.</span></div><div class="contact-heading reveal"><h2 id="contact-heading">LET’S BUILD<br>SOMETHING<br><span class="accent">THAT MATTERS.</span></h2><a class="contact-arrow" href="mailto:yashsanjaykumarpatel@gmail.com" aria-label="Email Yash Patel">↗</a></div><div class="contact-bottom reveal"><p>A project, a role, or an interesting problem.<br>I’d like to hear what you’re thinking.</p><div class="email-actions"><a href="mailto:yashsanjaykumarpatel@gmail.com">yashsanjaykumarpatel@gmail.com ↗</a><button id="copy-email" aria-label="Copy email address">COPY EMAIL <span>⧉</span></button><span id="copy-status" class="sr-only" role="status"></span></div></div><div class="contact-socials reveal"><a href="https://github.com/yashspatel" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/yashsanjaykumarpatel/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume.pdf" target="_blank" rel="noopener">Resume ↓</a></div></section>
+
+  <section id="story" aria-labelledby="story-h">
+    <div class="title"><p class="k">Why you need an engineer</p><h2 id="story-h">Starting with AI is easy. <em>Shipping it</em> is not.</h2></div>
+    <div class="st-grid">
+      <div class="st-steps">
+        <article class="st-step" data-s="0"><p class="k">The start</p><h3>The demo takes an afternoon.</h3><p>Today anyone can ask AI to build a chatbot. It answers the first question well, so it looks finished.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
+        <article class="st-step" data-s="1"><p class="k">Real users</p><h3>Then real people use it.</h3><p>Someone tricks it into sharing private data. It invents a returns policy. Every small message costs as much as a big one. And nothing warns you.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
+        <article class="st-step" data-s="2"><p class="k">With me</p><h3>I put the guardrails in.</h3><p>I decide what the AI can see, what it can do and when it must ask a person. Its answers come from your documents, with the source shown. I test it with attacks before strangers do.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
+        <article class="st-step" data-s="3"><p class="k">The bill</p><h3>Then I cut what it costs to run.</h3><p>I send only what the question needs, reuse what repeats, and give easy questions to a smaller model. Tests check that the answers stay good.</p><a class="goo" href="#contact"><span class="blob" aria-hidden="true"><span class="body"></span><span class="bead"></span></span><span class="word">Get in touch</span><span class="tip" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a><div class="st-stage st-inline" aria-hidden="true"></div></article>
+      </div>
+      <div class="st-side" aria-hidden="true"><div class="st-stage" id="st-main"></div></div>
+    </div>
+  </section>
+
+  <section class="bento weave" aria-label="How I work">
+    <article class="tile w7" id="t-evals"><p class="k">How I work</p><h3>Evals first, then ship</h3><svg id="ribbon" viewBox="0 0 560 330" aria-hidden="true"></svg><p class="k foot">Spec → Evals → Shipped</p></article>
+    <article class="tile w6"><p class="k">Daily drivers</p><h3>The stack behind what I build</h3><div id="rows"></div><div class="chips" id="tool-filter" role="group" aria-label="Filter tools"></div></article>
+    <article class="tile w4" id="t-stack"><p class="k">What you get</p><h3>An AI system, not just a prompt</h3><svg id="stack" viewBox="-190 -118 380 236" role="img" aria-label="Five layers: agent design, retrieval, evals, guardrails and monitoring"></svg></article>
+    <article class="tile w4"><p class="k">Remote, worldwide</p><h3>Based in India, overlapping with your hours</h3><div id="hours" aria-hidden="true"></div><div class="line"><div class="chips" id="zones" role="group" aria-label="Compare with a city"></div></div><p class="k" id="overlap" aria-live="polite"></p></article>
+    <article class="tile w4"><p class="k">Workstation</p><h3>Always open on my desk</h3><div id="apps"></div><p class="k foot">Move across to magnify</p></article>
+  </section>
+
+  <section id="work" data-nav="#work">
+    <div class="title"><p class="k">Case studies</p><h2>Curated <em>work</em></h2></div>
+    <div class="cases"><div id="cases" class="weave"></div><aside id="details" aria-label="Project in view"></aside></div>
+  </section>
+  <div class="band"></div>
+
+  <section id="about" class="about weave" data-nav="#about">
+    <div class="copy">
+      <p class="k">About me</p>
+      <h2>AI Engineer, and a little bit of <em>everything</em></h2>
+      <p>I started in data and machine learning, and got hooked on AI agents along the way. These days I mostly work with LangGraph, MCP and retrieval, making AI systems people can rely on.</p>
+      <p>I studied information technology in Gujarat and big data in Canada. I like turning an idea into something that runs, breaking it, and finding out why.</p>
+      <p id="sampled" class="sampled" aria-live="polite"></p>
+      <p class="links"><a id="li">LinkedIn</a><a id="gh">GitHub</a><a href="#experience">Work experience <svg width="18" height="18"><use href="#arrow"/></svg></a></p>
+    </div>
+    <div class="toys">
+      <div class="gauge"><label for="temp">Temperature</label><output id="temp-out" for="temp">0.0</output><div class="tube"><input type="range" id="temp" min="0" max="2" step="0.1" value="0"></div>
+        <p class="hand">turn it up<svg viewBox="0 0 70 40" width="62" aria-hidden="true"><path pathLength="1" d="M4 30C22 38 44 32 58 10M46 12l13-4 4 13"/></svg></p></div>
+      <div class="hang" id="hang"><div id="badge"><div class="strap"><span></span></div><div class="clasp"><i></i></div>
+        <button class="card" id="flip" aria-label="Flip the badge"><span class="side back"><svg width="92" height="92"><use href="#logo"/></svg><small>Yash Patel</small></span><span class="side front"><span class="face" id="face"></span><b>Yash Patel</b><small>AI Engineer</small></span></button></div></div>
+    </div>
+  </section>
+  <div class="band"></div>
+
+  <section id="experience" data-nav="#about">
+    <div class="title left"><div><p class="k">Behind the code</p><h2>Where I <em>learned</em> it</h2></div><figure class="snap"><img src="photos/toronto.jpg" width="720" height="664" loading="lazy" alt="Yash Patel outdoors with the Toronto skyline behind"><figcaption>Toronto</figcaption></figure></div>
+    <div id="jobs"></div>
+  </section>
+  <div class="band"></div>
+
+  <section id="writing" data-nav="#writing">
+    <div class="title left"><div><p class="k">From the desk</p><h2>Thoughts and <em>writings</em></h2></div><p class="note">Sample titles for now</p></div>
+    <div id="posts" class="weave" tabindex="0" role="region" aria-label="Articles, scrolls sideways"></div>
+  </section>
+  <div class="band"></div>
+
+  <section id="explore" data-nav="#explore">
+    <div class="title"><p class="k">My site</p><h2>Explore, experiment<br><em>and say hello</em></h2></div>
+    <div class="bento weave">
+      <article class="tile w4"><p class="k">Ask this site</p><h3>Search it like an assistant</h3><div class="ask-mini"><button data-q="Does Yash know RAG?">Does Yash know RAG?</button><button data-q="Where has he worked?">Where has he worked?</button><button data-q="How do you test prompts?">How do you test prompts?</button></div><button class="more-go" id="open-ask" aria-label="Open Ask this site"><svg width="20" height="20"><use href="#arrow"/></svg></button></article>
+      <article class="tile w9" id="t-line"><p class="k">Working rules</p><h3>Pinned where I can see them</h3><div id="notes"></div><form id="pin"><input id="pin-text" maxlength="60" placeholder="Pin a note of your own" aria-label="Pin a note of your own"><button class="btn">Pin it</button></form><p class="note">Your notes stay in this browser. Nobody else sees them.</p></article>
+    </div>
+  </section>
+  <div class="band"></div>
+
+  <section id="contact" class="weave" data-nav="#contact">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <svg id="wings" viewBox="-170 -64 340 128" aria-hidden="true"></svg>
+    <h2>Got an idea worth <b>building?</b><br>Let's talk it <b>through</b></h2>
+    <p class="duo"><a class="goo large" id="mail"><span class="blob" aria-hidden="true"><span class="body"></span><span class="bead"></span></span><span class="word">Get in touch</span><span class="tip" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></p>
+    <p class="serif">I'm open to AI Engineer roles and project work.</p><p class="note">Tell me what you're working on.</p>
+  </section>
+  <div class="band"></div>
+</div>
 </main>
-<footer><a class="footer-logo" href="#intro">YASH<span>.</span></a><p>THOUGHTFULLY BUILT. CONSTANTLY EVOLVING.</p><a href="#intro">BACK TO TOP ↑</a><span>© <span id="year">2026</span> YASH PATEL</span></footer>
-<dialog id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close project notes">×</button><p class="eyebrow">BEHIND THE BUILD</p><h2 id="dialog-title"></h2><div id="dialog-content"></div></dialog>
-<script type="module" src="/src/main.js"></script>
+
+<footer id="footer"><div class="frame">
+  <div class="cols">
+    <div><h2 class="k">Work</h2><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#writing">Writing</a></div>
+    <div><h2 class="k">Site</h2><a href="#about">About</a><a href="#explore">Explore</a><a href="#contact">Contact</a></div>
+    <div><h2 class="k">Social</h2><a id="li2">LinkedIn</a><a id="gh2">GitHub</a></div>
+    <div class="end"><h2 class="k">Local time</h2><p id="clock"></p><h2 class="k">Email</h2><button id="copy" aria-live="polite"></button></div>
+  </div>
+  <div class="base"><span>© 2026 Yash Patel</span><button class="textb" id="sound" aria-pressed="false">Sound off</button><div class="chips" id="theme" role="group" aria-label="Theme"><button data-t="light">Light</button><button data-t="system">System</button><button data-t="dark">Dark</button></div></div>
+  <p class="giant" id="giant" aria-hidden="true"></p>
+</div></footer>
+
+<p id="sound-tip" aria-hidden="true" hidden>Click anywhere to turn on sound</p>
+<div id="cursor" popover="manual" aria-hidden="true"><i></i></div><div id="cursor-tag" aria-hidden="true"><span>View project</span></div>
+
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="menu" aria-label="Search the site"><div class="find"><svg width="19" height="19"><use href="#glass"/></svg><input id="q" placeholder="Search projects, sections and actions" aria-label="Search projects, sections and actions" autocomplete="off" spellcheck="false"></div><div class="two"><div id="hits"></div><div id="peek"></div></div><div class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></dialog>
+<dialog id="ask" aria-label="Ask this site"><div class="ask-top"><div><strong>Ask this site</strong><small>Searches the text on this page. No AI model is called.</small></div><button class="textb" data-close>Close</button></div><div id="chat" role="log"></div><form id="ask-form"><input id="ask-q" placeholder="Ask about skills, work or projects" aria-label="Your question" autocomplete="off"><button class="btn white" aria-label="Ask"><svg width="20" height="20"><use href="#arrow"/></svg></button></form></dialog>
+
+<noscript><p style="padding:24px">This site needs JavaScript. Email: yashsanjaykumarpatel@gmail.com</p></noscript>
+<script src="data.js"></script><script src="art.js"></script><script src="app.js"></script>
 </body>
 </html>
