@@ -99,10 +99,11 @@ $("#chip-art").innerHTML = chipArt();
 
 /* ---------- menu bar ---------- */
 const bar = $("#bar"), panel = $("#panel");
+onScreen($(".hero"), (v) => $(".logo").classList.toggle("past", !v), { rootMargin: "-90px 0px 0px 0px" });
 {
   const hr = new Date().getHours(), sun = hr >= 6 && hr < 18;
   $("#greet").innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${sun ? '<circle cx="12" cy="12" r="5" fill="#ffb35c"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#ffb35c" stroke-width="2" stroke-linecap="round"/>' : '<path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z" fill="#ffc98a"/>'}</svg>Good ${hr < 5 ? "evening" : hr < 12 ? "morning" : hr < 18 ? "afternoon" : "evening"}`;
-  if (!still.matches && innerWidth > 760 && scrollY < 200) {
+  if (!still.matches && innerWidth > 1023 && scrollY < 200) {
     bar.classList.add("hello"); bar.style.width = "200px";
     document.fonts.ready.then(() => wait(1700)).then(async () => {
       const full = $("nav", bar).offsetWidth; bar.classList.remove("hello"); bar.classList.add("arrive");
@@ -245,10 +246,11 @@ $("#sheet").addEventListener("close", () => stop());
 
 /* ---------- about: the badge ---------- */
 $(".strap span").textContent = "YASH PATEL  ·  AI ENGINEER  ·  ".repeat(3);
-if (SITE.portrait) $("#face").innerHTML = `<img src="${SITE.portrait}" alt="Portrait of ${SITE.name}">`;
+if (SITE.portrait) $("#face").innerHTML = `<img draggable="false" src="${SITE.portrait}" alt="Portrait of ${SITE.name}">`;
 else { $("#face").innerHTML = '<canvas width="420" height="480" role="img" aria-label="Placeholder where a portrait will go"></canvas>'; const c = $("#face canvas").getContext("2d"), g = c.createLinearGradient(0, 0, 0, 480); [["#ffb35c", 0], ["#ff6a45", 0.55], ["#8a2f6b", 1]].forEach(([k, s]) => g.addColorStop(s, k)); c.fillStyle = g; c.fillRect(0, 0, 420, 480); c.fillStyle = "#1a0f14"; for (let y = 5; y < 480; y += 10) for (let x = 5; x < 420; x += 10) { const head = Math.hypot((x - 210) / 82, (y - 190) / 104), body = Math.hypot((x - 210) / 178, (y - 500) / 190), d = Math.min(head, body); if (d < 1) { c.beginPath(); c.arc(x, y, 1.6 + (1 - d) * 3.6 + (x < 210 ? 0.9 : 0), 0, 7); c.fill(); } } }
 $("#gh").href = $("#gh2").href = SITE.github; $("#li").href = $("#li2").href = SITE.linkedin; $$("#gh, #gh2, #li, #li2").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
 {
+  addEventListener("dragstart", (e) => { if (e.target.closest?.("img, #badge")) e.preventDefault(); }); // no ghost copy of the photo
   const badge = $("#badge"), hang = $("#hang"); let angle = 0, speed = 0, grab = null, moved = false, begun = false;
   const aim = (e) => { const b = hang.getBoundingClientRect(); return Math.max(-50, Math.min(50, (-Math.atan2(e.clientX - b.left - b.width / 2, Math.max(80, e.clientY - b.top)) * 180) / Math.PI)); };
   if (!still.matches) {
@@ -363,7 +365,7 @@ function readSection({ node, hit, tool, miss }) {
   return hit === undefined || CHUNKS[hit][0].startsWith("Tools") ? READ[node]() : [CHUNKS[hit][1], CHUNKS[hit][2]];
 }
 {
-  const box = $("#graph"), out = $("#g-ans"), field = $("#g-q"), phone = matchMedia("(max-width: 760px)"); let seen = false, turn = 0, mine = false;
+  const box = $("#graph"), out = $("#g-ans"), field = $("#g-q"), phone = matchMedia("(max-width: 767px)"); let seen = false, turn = 0, mine = false;
   const DEMO = ["Where did Yash study?", "Where has Yash worked?", "Do you know LangGraph?", "What have you built?", "How do I hire you?"], ASK = { about: "Who is Yash?", education: DEMO[0], experience: DEMO[1], projects: DEMO[3], skills: "What tools do you use?", contact: DEMO[4] };
   const light = (n) => $(`[data-n="${n}"]`, box).classList.add("on");
   const flow = (e, ms) => { const p = $(`[data-e="${e}"]`, box); if (still.matches) { p.style.cssText = "stroke-dashoffset:0;opacity:1"; return; } return p.animate([{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], { duration: ms, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).finished.catch(() => {}); };
