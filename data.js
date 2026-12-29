@@ -12,6 +12,24 @@ const SITE = {
 
 const PROJECTS = [
   {
+    id: "splitwise", name: "Splitwise MCP", kind: "MCP server", label: "Open source", tint: ["#0e4735", "#05130e"], accent: "#5fe0ae",
+    title: "A month of bills, one approval",
+    blurb: "Give your AI app a photo of your shared bills. It works out every share, shows you one preview, and saves only what you approve.",
+    points: ["Up to 50 expenses in one preview", "The server asks you, so the AI can't approve its own work", "Code splits every bill to the cent, not the model", "Tested with real models, graded on what was saved"],
+    stack: ["Python", "FastMCP", "MCP", "Pytest"],
+    links: [["View on GitHub", "https://github.com/yashspatel/splitwise-mcp-server"], ["Project page", "https://yashspatel.github.io/splitwise-mcp-server/"]],
+    problem: "I kept a month of shared bills in a note. The people change on almost every line, so entering it by hand means picking the payer, picking the people and checking the split, again and again. An AI can read the note, but these are other people's debts, so it shouldn't be trusted to do the maths or press save.",
+    demo: ["projects/splitwise/demo.gif", "projects/splitwise/demo-still.webp", 960, 640, "A handwritten note with 12 bills goes to an AI app. The initials are explained, each line is worked out, a dialog shows all 12 expenses with Decline and Save, and the balances appear in Splitwise."],
+    steps: [["Ask", "Send the note and say whose initials are whose. The AI app reads each line."], ["Preview", "The server matches names, splits every bill and shows who owes what. Nothing is saved yet."], ["Approve", "A dialog from the server lists every detail. If the AI changes one amount in it, nothing is saved."], ["Save once", "Exactly what you saw is saved. It is never retried, and you can undo it."]],
+    diagram: ["projects/splitwise/how.webp", 2000, 700, "The AI app and this server run on your computer. The app calls the server's MCP tools, and the server uses your API key to talk to Splitwise."],
+    choices: [["The server asks, not the AI", "The model can't answer for you. Apps that can't show the question fall back to their own allow or deny prompt."], ["Refuse over guess", "If a name fits two friends, it asks which one. That is one more question, but nobody is charged by mistake."], ["Save once, never retry", "No one is charged twice. If Splitwise doesn't answer, you have to check for yourself."], ["Runs on your computer", "Your key is sent only to Splitwise. In return, each person has to set it up."]],
+    gallery: [["projects/splitwise/balances.webp", "Who owes whom", "You owe Riya 63.80, Harsh owes you 23.72 and Sara owes you 223.20"], ["projects/splitwise/uneven.webp", "Receipts split by item", "A 248.40 Costco receipt: 150 for you, 60 for Riya and 38.40 for Sara"], ["projects/splitwise/expenses.webp", "Biggest bills", "Groceries 579, Italian restaurant 367 and Costco 248.40"], ["projects/splitwise/summary.webp", "Monthly spending", "Your share is 609.08 of 1,888.45, over 12 expenses"]],
+    results: { intro: "19 tasks, three runs each, against a fake Splitwise. Each run is graded on what was saved, not on how the answer sounded. Some tasks try to break it, such as two friends called Tom, or instructions hidden in an expense.",
+      head: ["Model", "Runs passed", "12-line note"], rows: [["Claude Haiku 5.5", "57 of 57", "3 of 3"], ["Claude Sonnet 5.6", "56 of 57", "3 of 3"]],
+      note: "In the one failed run, the split was right but the model asked again instead of saving. The tests use neat notes. Real handwriting is harder to read, so always check the preview." },
+    fine: "People and amounts are invented. This is an unofficial project, not affiliated with Splitwise."
+  },
+  {
     id: "relay", name: "Relay", kind: "Agent system", sample: true, tint: ["#5a2412", "#170a06"], accent: "#ff8a5c",
     title: "Agents that wait for a yes",
     blurb: "A team of agents that plans, researches and drafts together, then stops and asks before anything leaves the building.",
