@@ -1,5 +1,6 @@
 // All site content lives here. Edit and refresh; there is no build step.
 // `sample: true` marks dummy content. It shows a "Concept" or "Sample" label on the page.
+// `hidden: true` keeps something here but leaves it off the page.
 
 const SITE = {
   name: "Yash Patel", role: "AI Engineer", place: "Ahmedabad, India", timezone: "Asia/Kolkata",
@@ -10,7 +11,7 @@ const SITE = {
   portrait: "photos/badge.jpg"    // the ID badge. Empty shows a drawn placeholder.
 };
 
-const PROJECTS = [
+const ALL_PROJECTS = [
   {
     id: "splitwise", name: "Splitwise MCP", kind: "MCP server", label: "Open source", tint: ["#0e4735", "#05130e"], accent: "#5fe0ae",
     title: "A month of bills, one approval",
@@ -28,6 +29,20 @@ const PROJECTS = [
       head: ["Model", "Runs passed", "12-line note"], rows: [["Claude Haiku 5.5", "57 of 57", "3 of 3"], ["Claude Sonnet 5.6", "56 of 57", "3 of 3"]],
       note: "In the one failed run, the split was right but the model asked again instead of saving. The tests use neat notes. Real handwriting is harder to read, so always check the preview." },
     fine: "People and amounts are invented. This is an unofficial project, not affiliated with Splitwise."
+  },
+  {
+    id: "weed", name: "Weed Detection", kind: "Computer vision", label: "Public code", tint: ["#4a3a10", "#141005"], accent: "#ffb35c",
+    title: "Finds the weeds in a video",
+    blurb: "Upload a video of a lawn. A YOLOv8 model outlines the weeds it finds in each frame, and you download the marked-up copy.",
+    points: ["Outlines the shape of each weed, not only a box", "Trained on a dataset of 1,008 labelled images", "Upload, process and download in the browser", "Keeps a history of processed videos"],
+    stack: ["Python", "YOLOv8", "Flask", "PyTorch"],
+    links: [["View on GitHub", "https://github.com/yashspatel/WeedDetection-Using-YOLOv8-Instance-Segmentation"]],
+    problem: "Weeds and grass are both green and grow into each other. A box around a weed also covers the plants beside it, so this project marks the outline instead.",
+    steps: [["Upload", "Choose a video in the web app."], ["Detect", "YOLOv8 looks for weeds in each frame and skips the ones it isn't confident about."], ["Mark", "Each weed gets an outline, a box and a confidence score."], ["Download", "Save the finished video, or find it later in the history page."]],
+    choices: [["Outlines over boxes", "They show the real shape, but every training image needs more careful labelling."], ["A web app over a script", "Anyone can try it, but a long video has to finish processing before the page responds."]],
+    galleryTitle: "Screenshots",
+    gallery: [["projects/weed/upload.webp", "The upload page", "A web page titled Upload a Video with a file picker and a Submit button"], ["projects/weed/frame-2.webp", "A frame from the output", "Weeds in dry grass outlined in red, each with a confidence score"]],
+    measure: "Accuracy on images the model has never seen, and time per frame. I haven't published those numbers yet."
   },
   {
     id: "relay", name: "Relay", kind: "Agent system", sample: true, tint: ["#5a2412", "#170a06"], accent: "#ff8a5c",
@@ -52,7 +67,7 @@ const PROJECTS = [
     measure: "How often the right passage is retrieved, and how often a cited passage supports its sentence."
   },
   {
-    id: "tripwire", name: "Tripwire", kind: "LLM evals", sample: true, tint: ["#3d4a12", "#12160a"], accent: "#cfe36a",
+    id: "tripwire", name: "Tripwire", kind: "LLM evals", sample: true, hidden: true, tint: ["#3d4a12", "#12160a"], accent: "#cfe36a",
     title: "Catch the prompt that broke it",
     blurb: "A test suite for prompts. Change a word, and see which behaviours got better or worse before users do.",
     points: ["Runs on every pull request", "Compares each result with the last release", "Mixes exact checks with model grading", "Holds the release when something slips"],
@@ -63,7 +78,7 @@ const PROJECTS = [
     measure: "Regressions caught before release, and agreement between the grading model and a person."
   },
   {
-    id: "switchyard", name: "Switchyard", kind: "LLM gateway", sample: true, tint: ["#3a2368", "#0f0a1c"], accent: "#b99bff",
+    id: "switchyard", name: "Switchyard", kind: "LLM gateway", sample: true, hidden: true, tint: ["#3a2368", "#0f0a1c"], accent: "#b99bff",
     title: "The right model for each request",
     blurb: "A gateway that reads each request, estimates how hard it is, and sends it to the smallest model that can handle it.",
     points: ["One API in front of several models", "Classifies difficulty before routing", "Moves up a size when confidence is low", "Caches repeats and limits runaway spend"],
@@ -74,7 +89,7 @@ const PROJECTS = [
     measure: "Cost per solved request, retry rate, and quality compared with always using the largest model."
   },
   {
-    id: "earshot", name: "Earshot", kind: "Voice agent", sample: true, tint: ["#5c1e3c", "#180810"], accent: "#ff8fb8",
+    id: "earshot", name: "Earshot", kind: "Voice agent", sample: true, hidden: true, tint: ["#5c1e3c", "#180810"], accent: "#ff8fb8",
     title: "It stops when you speak",
     blurb: "A voice agent that listens while it talks, so you can interrupt it the way you would a person.",
     points: ["Streams speech in both directions", "Stops talking when interrupted", "Remembers what it had already said", "Starts replying before the answer is complete"],
@@ -85,6 +100,7 @@ const PROJECTS = [
     measure: "Time to first word, false interruptions, and tasks completed per call."
   }
 ];
+const PROJECTS = ALL_PROJECTS.filter((p) => !p.hidden);
 
 const EXPERIENCE = [
   { role: "Data Scientist Intern", org: "Enkiube Technologies", place: "Toronto, Canada", dates: "May to Sept 2023",
@@ -107,12 +123,14 @@ const TOOLS = [
 // The dock: name, logo file, tile colours, and whether a black logo should show as white.
 const DOCK = [["LangChain", "langchain", "#a5d9ff,#7fc8ff"], ["LangGraph", "langgraph", "#a5d9ff,#7fc8ff"], ["Antigravity", "antigravity", "#ffffff,#e6ebf4"], ["Claude", "claude", "#fffaf3,#f3e4d8"], ["ChatGPT", "openai", "#ffffff,#e6e6e6"], ["GitHub", "github", "#4a5058,#17191d", true], ["MCP", "modelcontextprotocol", "#ffffff,#e4e2dc"], ["Notion", "notion", "#ffffff,#ebe9e4"], ["Brave Browser", "brave", "#ffffff,#fbe3da"]];
 
-const WRITING = [
-  { title: "Preview, then confirm: safe writes for LLM agents", topic: "Agents", word: "confirm", colors: ["#ff9a62", "#c2321f"], sample: true },
-  { title: "Your RAG problem is probably a chunking problem", topic: "Retrieval", word: "chunks", colors: ["#58c8e2", "#125a86"], sample: true },
-  { title: "How to test a prompt like you test code", topic: "Evals", word: "evals", colors: ["#c9dc5e", "#4f7a1c"], sample: true },
-  { title: "What labelling 5,000 pages taught me about layout", topic: "Vision", word: "layout", colors: ["#c3a6ff", "#5a34b0"], sample: true }
+// The Writing section and its links appear once an article here is not hidden.
+const ALL_WRITING = [
+  { title: "Preview, then confirm: safe writes for LLM agents", topic: "Agents", word: "confirm", colors: ["#ff9a62", "#c2321f"], sample: true, hidden: true },
+  { title: "Your RAG problem is probably a chunking problem", topic: "Retrieval", word: "chunks", colors: ["#58c8e2", "#125a86"], sample: true, hidden: true },
+  { title: "How to test a prompt like you test code", topic: "Evals", word: "evals", colors: ["#c9dc5e", "#4f7a1c"], sample: true, hidden: true },
+  { title: "What labelling 5,000 pages taught me about layout", topic: "Vision", word: "layout", colors: ["#c3a6ff", "#5a34b0"], sample: true, hidden: true }
 ];
+const WRITING = ALL_WRITING.filter((w) => !w.hidden);
 
 const RULES = ["Measure first, then change the prompt.", "Ask before you write to anything real.", "Try the small model first."];
 

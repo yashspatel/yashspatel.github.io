@@ -308,3 +308,9 @@ img { -webkit-user-drag: none; } #badge img { pointer-events: none; } .about { o
 }
 @media (max-width: 374px) { .scene .cap { font-size: 18px; margin-bottom: 20px; } .win .paper { font-size: 14.5px; } }
 @media (max-width: 340px) { .scene .cap { font-size: 16px; } .win .paper { font-size: 13px; } }
+
+/* weed detection scene */
+.win .wd { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; height: 100%; } .win .wd-pic { border-radius: 9px; overflow: hidden; min-height: 0; } .wd-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 60%; filter: grayscale(1) brightness(.55); transition: filter .8s; } .wd.seen .wd-pic img { filter: none; }
+.win .wd-log { display: grid; align-content: start; gap: 8px; } .win .wd-log > span { padding: 11px 13px; border-radius: 11px; background: #1b1b1f; }
+@media (max-width: 767px) { .win .wd-log > span { padding: 8px 10px; font-size: 13px; } }
+.no-writing :is(#writing, #writing + .band, a[href="#writing"]) { display: none; }

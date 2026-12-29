@@ -4,7 +4,7 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const files = [
   'index.html', 'style.css', 'app.js', 'art.js', 'data.js',
-  'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'logos', 'photos', 'projects',
+  'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'social.png', 'logos', 'photos', 'projects',
 ];
 
 await rm(output, { recursive: true, force: true });
