@@ -45,6 +45,24 @@ const ALL_PROJECTS = [
     measure: "Accuracy on images the model has never seen, and time per frame. I haven't published those numbers yet."
   },
   {
+    id: "stillpath", name: "Stillpath", kind: "Video stabilizer", label: "Open source", tint: ["#28407a", "#080d1b"], accent: "#8fb4ff",
+    title: "Shaky in, steady out",
+    blurb: "Takes the shake out of handheld video on your own computer. It keeps the movements you meant to make, and nothing is uploaded.",
+    points: ["Follows about 300 points to find how the camera moved", "Plans the smoothest path for the whole clip at once", "Never crops more than the limit you set", "Removed 76% of the shake across 8 real walking clips"],
+    stack: ["Python", "OpenCV", "SciPy", "FFmpeg"],
+    links: [["View on GitHub", "https://github.com/yashspatel/stillpath"], ["Project page", "https://yashspatel.github.io/stillpath/"]],
+    problem: "Some moments can't be filmed again. Online stabilizers need you to upload the clip, and simple ones drag behind a pan and then catch up. The hard part is telling the shake from the movement you meant.",
+    compare: "A mountain and forest scene. The left side shakes as filmed, and the right side is the same clip after Stillpath.",
+    steps: [["Measure", "It follows points from frame to frame. Points on people walking past are outvoted, and the rest show how the camera moved."], ["Plan", "It finds the smoothest path that stays near the real one and inside your crop limit."], ["Draw", "Each frame is moved onto that path once, so detail is kept. Sound, length and resolution stay the same."]],
+    diagram: ["projects/stillpath/interface.webp", 1400, 1010, "The Stillpath window: original and stabilized videos side by side, with sliders for smoothness and cropping, and a graph of the camera path"],
+    diagramTitle: "The app",
+    choices: [["Maths over a model", "Not every problem needs AI. This one has a single best answer, so I solve for it. In return, it can't paint in missing edges, so it crops them."], ["The whole clip over live", "Looking ahead means it doesn't lag behind a pan. It also means it can't run while you film."], ["Less smoothing over black edges", "At your crop limit it smooths less instead of showing the border. Running clips need a higher limit."], ["Your computer over the cloud", "Private videos stay private, but you have to install it first."]],
+    results: { intro: "Ten handheld clips from a public research set (Liu et al., 2013), tracked again after stabilizing to measure the shake that was left.",
+      head: ["Clips", "Shake removed", "Crop limit"], rows: [["Walking, 8 clips", "76%", "20%"], ["Running, 2 clips", "62%", "20%"], ["Running, 2 clips", "85%", "30%"]],
+      note: "On generated clips it left 0.5 px of shake, against 1.8 px for FFmpeg's vidstab, but it crops more: 6.6% against 4.7%. One setting was tuned on the ten real clips, so expect a little less on yours." },
+    fine: "The demo scene is drawn by a script. The steady side is Stillpath's real output at its default settings."
+  },
+  {
     id: "relay", name: "Relay", kind: "Agent system", sample: true, tint: ["#5a2412", "#170a06"], accent: "#ff8a5c",
     title: "Agents that wait for a yes",
     blurb: "A team of agents that plans, researches and drafts together, then stops and asks before anything leaves the building.",
