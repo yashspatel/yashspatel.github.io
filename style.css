@@ -309,6 +309,10 @@ img { -webkit-user-drag: none; } #badge img { pointer-events: none; } .about { o
 @media (max-width: 374px) { .scene .cap { font-size: 18px; margin-bottom: 20px; } .win .paper { font-size: 14.5px; } }
 @media (max-width: 340px) { .scene .cap { font-size: 16px; } .win .paper { font-size: 13px; } }
 
+/* hireflow scene: a printed resume with one line in near-white ink */
+.win .hf .paper { background: #fbfaf7; color: #26242c; font: 400 14px/20px var(--sans); } .hf .paper::before { display: none; } .win .hf .paper > span { padding: 9px 14px; border-color: #e5e2dc; text-overflow: ellipsis; } .win .hf .paper .read { background: #c3a6ff80; } .win .hf .paper > .ghost { display: block; opacity: 1; color: #e9e6df; transition: color .5s, background-color .5s; } .win .hf .paper > .ghost.found { color: #8c1f1f; background: #ffd9d2; }
+@media (max-width: 767px) { .win .hf .paper > span { padding: 5px 12px; font-size: 13px; } .win .hf :is(.paper, .sw-rows) > span:nth-child(3) { display: none; } }
+
 /* weed detection scene */
 .win .wd { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; height: 100%; } .win .wd-pic { border-radius: 9px; overflow: hidden; min-height: 0; } .wd-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 60%; filter: grayscale(1) brightness(.55); transition: filter .8s; } .wd.seen .wd-pic img { filter: none; }
 .win .wd-log { display: grid; align-content: start; gap: 8px; } .win .wd-log > span { padding: 11px 13px; border-radius: 11px; background: #1b1b1f; }

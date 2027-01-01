@@ -31,6 +31,24 @@ const ALL_PROJECTS = [
     fine: "People and amounts are invented. This is an unofficial project, not affiliated with Splitwise."
   },
   {
+    id: "hireflow", name: "HireFlow AI", kind: "Document agent", label: "Public code", tint: ["#3b2a6b", "#0e0a1b"], accent: "#c3a6ff",
+    title: "Resumes read, then checked",
+    blurb: "Reads PDF and Word resumes, fills in each person's details and shows the line every value came from. A person approves each record before it reaches a report.",
+    points: ["Every value links to its line in the resume", "Warns about hidden text and planted instructions", "Waits for a person, even through a restart", "Never scores, ranks or rejects anyone"],
+    stack: ["LangGraph", "FastAPI", "Next.js", "PostgreSQL", "Redis", "Docker"],
+    links: [["View on GitHub", "https://github.com/yashspatel/hireflow-ai"], ["Project page", "https://yashspatel.github.io/hireflow-ai/"]],
+    problem: "Hiring teams copy names, phone numbers and work history from resumes into a spreadsheet by hand. Software can read them faster, but it can also be wrong without saying so, and some resumes hide text to fool it. So the reading is automatic, and the checking stays with a person.",
+    demo: ["projects/hireflow/demo.webp", "projects/hireflow/demo-still.webp", 800, 450, "A resume is uploaded, its details appear beside the source text, a hidden text warning is checked by a person, and the approved record goes into a report."],
+    steps: [["Read", "It takes the text from PDF and Word files. Scanned pages go through OCR."], ["Extract", "It fills in contact details, skills, education and jobs, and keeps the line each one came from."], ["Check", "Values without a matching line, hidden text and possible duplicates are marked for the reviewer."], ["Approve", "The run is saved and stops. A person corrects it, clears the warnings and approves."], ["Report", "Approved records become an Excel or CSV file, with an email to preview before sending."]],
+    choices: [["A person on every record", "Nothing reaches a report unchecked, but someone has to look at each one."], ["Saved state over a waiting process", "A review can take days and survive a restart. In return, it needs a database and a queue."], ["Flag over delete", "Possible duplicates are shown side by side and both are kept, so a person has to decide."], ["Rules first, model optional", "The demo is free, repeatable and runs offline, but its rules struggle with unfamiliar layouts."]],
+    galleryTitle: "Screenshots",
+    gallery: [["projects/hireflow/review.webp", "Each value, next to its source", "A review page with the resume text on the left, the name highlighted, and the extracted details on the right", 630], ["projects/hireflow/approve.webp", "Warnings block approval", "A hidden text warning that must be resolved before the record can be approved", 630], ["projects/hireflow/report.webp", "Reports from approved records", "The report page with a preview of the chosen records and columns", 630], ["projects/hireflow/upload.webp", "Upload a batch", "The upload page for adding resumes and a position", 630]],
+    results: { intro: "25 made-up resumes, read by the offline rules. I counted how many details were found, and how many wrong ones had no warning. All 25 stopped for a person.",
+      head: ["Resumes", "Details found", "Wrong, no warning"], rows: [["Familiar layouts, 7", "100%", "0"], ["Scanned pages, 6", "92%", "0"], ["Trick resumes, 3", "100%", "0"], ["Unfamiliar layouts, 9", "37%", "5"]],
+      note: "Unfamiliar layouts are the weak spot, and the reason a person checks every record. There is also an OpenAI mode, but I have only tested it with stand-in replies, so I have no accuracy numbers for it." },
+    fine: "People, resumes and the company are invented. It has not had the security and privacy review that real applicants' data would need."
+  },
+  {
     id: "weed", name: "Weed Detection", kind: "Computer vision", label: "Public code", tint: ["#4a3a10", "#141005"], accent: "#ffb35c",
     title: "Finds the weeds in a video",
     blurb: "Upload a video of a lawn. A YOLOv8 model outlines the weeds it finds in each frame, and you download the marked-up copy.",
