@@ -124,7 +124,7 @@ const EXPERIENCE = [
   { role: "Data Scientist Intern", org: "Enkiube Technologies", place: "Toronto, Canada", dates: "May to Sept 2023",
     text: "Document intelligence for an AI product that writes assessment questions from technical manuals.",
     points: ["Labelled 5,000+ page images to train layout-recognition models", "Helped raise model accuracy from 60% to 85%", "Improved LLM question generation through prompt design"], figure: ["60% to 85%", "model accuracy"] },
-  { role: "Machine Learning Engineer Intern", org: "Amkay Software Solutions", place: "Ahmedabad, India", dates: "Sept 2020 to May 2021",
+  { role: "Machine Learning Engineer Intern", org: "Amkay Software Solutions", place: "Ahmedabad, India", dates: "Sept 2020 to Mar 2021",
     text: "Machine learning prototypes first, then backend work and leading an intern team.",
     points: ["Prototyped receipt extraction with TensorFlow and OCR", "Led five interns building an internal tool", "Owned its backend and database design"], figure: ["5", "interns led"] }
 ];
