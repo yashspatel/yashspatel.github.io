@@ -331,19 +331,31 @@ $("#posts").innerHTML = WRITING.map((w, i) => `<article class="post" style="--a:
 
 /* ---------- explore: the wall. Notes are public GitHub issues that carry the "wall" label, which only Yash can add. ---------- */
 {
-  const box = $("#notes"), text = $("#sign-text"), who = $("#sign-who"), by = (w) => `<footer>${w}</footer>`, split = (w = "") => { const [n, ...r] = w.trim().split(","); return [n.trim(), r.join(",").trim()]; }; let notes = [];
-  const draw = () => {
-    const t = text.value.trim(), mine = t ? `<article class="slip draft"><p>${esc(t)}</p>${by(`<b>${esc(split(who.value)[0] || "Your name")}</b><small>${esc(split(who.value)[1] || "Your designation")}</small>`)}</article>` : "";
-    box.innerHTML = mine + [...RECS, ...notes].map((n) => `<article class="slip"><p>${esc(n.text)}</p>${by(`<b>${esc(n.who)}</b>${n.role ? `<small>${esc(n.role)}</small>` : ""}`)}</article>`).join("");
+  const box = $("#notes"), text = $("#sign-text"), who = $("#sign-who"), role = $("#sign-role"), sign = $("#sign"), by = (w) => `<footer>${w}</footer>`, split = (w = "") => { const [n, ...r] = w.trim().split(","); return [n.trim(), r.join(",").trim()]; }; let notes = [];
+  const moved = new Map(), tidy = $("#tidy"); let top = 1; // where each note was dragged to, so typing a new one does not reset the rest
+  const note = (n, i) => { const key = `${n.who}${i}`, m = moved.get(key) || { x: 0, y: 0, z: 0 }; return `<article class="slip" data-key="${esc(key)}" style="--tilt:${[-1.8, 1.5, -1, 2][i % 4]}deg;--x:${m.x}px;--y:${m.y}px;z-index:${m.z}"><p>${esc(n.text)}</p>${by(`<b>${esc(n.who)}</b>${n.role ? `<small>${esc(n.role)}</small>` : ""}`)}</article>`; };
+  const draw = () => { $$("article", box).forEach((x) => x.remove()); sign.insertAdjacentHTML("beforebegin", [...RECS, ...notes].map(note).join("")); }; // the blank note you write on always stays last
+  // pick a note up and put it anywhere on the card
+  let hold = null;
+  box.onpointerdown = (e) => {
+    const el = e.target.closest(".slip"); if (!el || e.button || e.target.closest("textarea, input, button")) return; const m = moved.get(el.dataset.key) || { x: 0, y: 0, z: 0 }, a = el.getBoundingClientRect(), b = $("#t-wall").getBoundingClientRect();
+    hold = { el, m, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: m.x, y: m.y, min: [m.x + b.left - a.left + 8, m.y + b.top - a.top + 8], max: [m.x + b.right - a.right - 8, m.y + b.bottom - a.bottom - 8] };
+    m.z = el.style.zIndex = ++top; moved.set(el.dataset.key, m); el.setPointerCapture(e.pointerId); el.classList.add("held"); cue("tap"); buzz();
   };
-  const body = () => `${text.value.trim()}${who.value.trim() ? `\n\n— ${who.value.trim()}` : ""}`, ready = () => { if (text.value.trim()) return true; text.focus(); return false; };
-  text.oninput = who.oninput = () => { draw(); box.scrollTo({ left: 0 }); }; draw();
-  $("#sign").onsubmit = (e) => { e.preventDefault(); if (ready()) open(`https://github.com/${WALL.repo}/issues/new?title=${encodeURIComponent("A note for the wall")}&body=${encodeURIComponent(body())}`, "_blank", "noopener"); };
+  box.onpointermove = (e) => {
+    if (hold?.id !== e.pointerId) return; const { el, m } = hold, fit = (v, k) => Math.max(Math.min(hold.min[k], hold.max[k]), Math.min(Math.max(hold.min[k], hold.max[k]), v));
+    m.x = fit(hold.x + e.clientX - hold.sx, 0); m.y = fit(hold.y + e.clientY - hold.sy, 1); el.style.setProperty("--x", `${m.x}px`); el.style.setProperty("--y", `${m.y}px`); el.style.setProperty("--swing", `${Math.max(-5, Math.min(5, e.movementX * 0.5))}deg`); tidy.hidden = false;
+  };
+  box.onpointerup = box.onpointercancel = (e) => { if (hold?.id !== e.pointerId) return; hold.el.classList.remove("held"); hold.el.style.setProperty("--swing", "0deg"); hold = null; };
+  tidy.onclick = () => { moved.clear(); tidy.hidden = true; $$(".slip", box).forEach((el) => { el.style.setProperty("--x", "0px"); el.style.setProperty("--y", "0px"); el.style.zIndex = 0; }); cue("select"); };
+  const body = () => `${text.value.trim()}\n\n— ${[who.value.replace(/\s*,\s*/g, " ").trim(), role.value.trim()].filter(Boolean).join(", ")}`, ready = () => { for (const f of [text, who]) f.setCustomValidity(f.value.trim() ? "" : "Please fill this in"); return sign.reportValidity(); };
+  sign.oninput = (e) => e.target.setCustomValidity(""); draw();
+  sign.onsubmit = (e) => { e.preventDefault(); if (ready()) open(`https://github.com/${WALL.repo}/issues/new?title=${encodeURIComponent("A note for the wall")}&body=${encodeURIComponent(body())}`, "_blank", "noopener"); };
   $("#sign-mail").onclick = () => { if (ready()) location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("A note for your wall")}&body=${encodeURIComponent(body())}`; };
   once($("#t-wall"), async () => {
     try {
-      const r = await fetch(`https://api.github.com/repos/${WALL.repo}/issues?labels=${WALL.label}&state=all&per_page=30`); if (!r.ok) return;
-      notes = (await r.json()).filter((i) => !i.pull_request && i.body?.trim()).map((i) => { const [, t, w] = i.body.trim().match(/^([\s\S]*?)(?:\n+— (.{1,60}))?$/); return { text: t.trim().slice(0, 240), who: split(w)[0] || "A visitor", role: split(w)[1] }; }); draw();
+      const r = await fetch(`https://api.github.com/repos/${WALL.repo}/issues?labels=${WALL.label}&state=all&per_page=12`); if (!r.ok) return;
+      notes = (await r.json()).filter((i) => !i.pull_request && i.body?.trim()).map((i) => { const [, t, w] = i.body.trim().match(/^([\s\S]*?)(?:\n+— (.{1,120}))?$/); return { text: t.trim().slice(0, 240), who: split(w)[0] || "A visitor", role: split(w)[1] }; }); draw();
     } catch {} // offline or blocked: the recommendations still show
   }, { rootMargin: "600px 0px" });
 }

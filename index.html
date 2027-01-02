@@ -21,7 +21,7 @@
 <script>try{const t=localStorage.getItem('p2-theme')||'dark';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;700;800&family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css?v=5a424d4d">
+<link rel="stylesheet" href="style.css?v=27184ddf">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -134,9 +134,9 @@
     <div class="title"><p class="k">My site</p><h2>Explore, experiment<br><em>and say hello</em></h2></div>
     <div class="bento weave">
       <article class="tile w4"><p class="k">Ask this site</p><h3>Search it like an assistant</h3><div class="ask-mini"><button data-q="Does Yash know RAG?">Does Yash know RAG?</button><button data-q="Where has Yash worked?">Where has Yash worked?</button><button data-q="What is Splitwise MCP?">What is Splitwise MCP?</button></div><button class="more-go" id="open-ask" aria-label="Open Ask this site"><svg width="20" height="20"><use href="#arrow"/></svg></button></article>
-      <article class="tile w9" id="t-wall"><p class="k">Wall of notes</p><h3>What people say about working with me</h3>
-        <div id="notes" role="region" aria-label="Recommendations and notes" tabindex="0"></div>
-        <details id="leave"><summary>Leave a note too</summary><form id="sign"><textarea id="sign-text" maxlength="240" rows="3" placeholder="What should people know?" aria-label="Your note" required></textarea><input id="sign-who" maxlength="60" placeholder="Name, designation" aria-label="Your name and designation, separated by a comma" autocomplete="name"><div><button class="btn main">Post with GitHub</button><button class="textb" type="button" id="sign-mail">Email it instead</button></div><p class="note">Notes are public and appear after a quick review. Posting needs a GitHub account.</p></form></details></article>
+      <article class="tile w9" id="t-wall"><p class="k">Wall of notes. Drag them around</p><h3>What people say about working with me</h3><button class="textb" type="button" id="tidy" hidden>Tidy up</button>
+        <div id="notes" role="region" aria-label="Recommendations and notes"><form id="sign" class="slip" data-key="mine" style="--tilt:0deg"><textarea id="sign-text" maxlength="240" placeholder="Write your note here…" aria-label="Your note" required></textarea><div class="sign-by"><input id="sign-who" maxlength="50" placeholder="Your name" aria-label="Your name" autocomplete="name" required><input id="sign-role" maxlength="60" placeholder="Your designation" aria-label="Your designation" autocomplete="organization-title"></div><button>Post note</button></form></div>
+        <p class="note">Posts through GitHub and appears after a quick review. No account? <button class="textb" type="button" id="sign-mail">Email it</button></p></article>
     </div>
   </section>
   <div class="band"></div>
@@ -172,6 +172,6 @@
 <dialog id="ask" aria-label="Ask this site"><div class="ask-top"><div><strong>Ask this site</strong><small>Searches the text on this page. No AI model is called.</small></div><button class="textb" data-close>Close</button></div><div id="chat" role="log"></div><form id="ask-form"><input id="ask-q" placeholder="Ask about skills, work or projects" aria-label="Your question" autocomplete="off"><button class="btn white" aria-label="Ask"><svg width="20" height="20"><use href="#arrow"/></svg></button></form></dialog>
 
 <noscript><p style="padding:24px">This site needs JavaScript. Email: yashsanjaykumarpatel@gmail.com</p></noscript>
-<script src="data.js?v=6109a667"></script><script src="art.js?v=84e5c6ae"></script><script src="app.js?v=80bf60a1"></script>
+<script src="data.js?v=6109a667"></script><script src="art.js?v=84e5c6ae"></script><script src="app.js?v=989dd8ad"></script>
 </body>
 </html>
