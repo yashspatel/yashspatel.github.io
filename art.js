@@ -98,12 +98,12 @@ function coreArt() { // only the mark is drawn here; the living cell around it i
 
 /* ---------- contact: one living nerve cell, with the logo as its nucleus, and the web of cells that feeds it ---------- */
 function neurons(canvas, heart) {
-  const c = canvas.getContext("2d"), mouse = { x: -999, y: -999 }, TAU = Math.PI * 2, pace = matchMedia("(pointer: coarse)").matches ? 30 : 15;
-  let w, h, R, cells = [], links = [], roots = [], twigs = [], sparks = [], hits = [], energy = 0, next = 0, push = 0, pull = 0, last = -99, since = 9;
+  const c = canvas.getContext("2d"), mouse = { x: -999, y: -999 }, TAU = Math.PI * 2, pace = 30; // about 30 redraws a second: plenty for a slow breath, and light on the graphics chip
+  let w, h, R, dpr = 1, cells = [], links = [], roots = [], twigs = [], sparks = [], hits = [], energy = 0, next = 0, push = 0, pull = 0, last = -99, since = 9;
   canvas.parentElement.addEventListener("pointermove", (e) => { const b = canvas.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
   canvas.parentElement.addEventListener("pointerleave", () => { mouse.x = -999; });
   const halo = document.createElement("canvas"); halo.width = halo.height = 256; // one soft glow, reused everywhere
-  { const g = halo.getContext("2d"), f = g.createRadialGradient(128, 128, 0, 128, 128, 128); [[0, 0.9], [0.18, 0.55], [0.42, 0.2], [0.7, 0.05], [1, 0]].forEach(([s, a]) => f.addColorStop(s, `rgba(255,118,62,${a})`)); g.fillStyle = f; g.fillRect(0, 0, 256, 256); }
+  const soften = () => { const g = halo.getContext("2d"), f = g.createRadialGradient(128, 128, 0, 128, 128, 128); [[0, 0.9], [0.18, 0.55], [0.42, 0.2], [0.7, 0.05], [1, 0]].forEach(([s, a]) => f.addColorStop(s, `rgba(255,118,62,${a})`)); g.fillStyle = f; g.clearRect(0, 0, 256, 256); g.fillRect(0, 0, 256, 256); }; soften(); halo.addEventListener("contextrestored", soften);
   const glow = (x, y, r, a) => { c.globalAlpha = Math.max(0, Math.min(1, a)); c.drawImage(halo, x - r, y - r, r * 2, r * 2); };
   const mix = (p, q, t) => `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * Math.max(0, Math.min(1, t)))).join()})`, turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   // a resting breath: in, a short hold, a slower way out, a pause
@@ -111,7 +111,7 @@ function neurons(canvas, heart) {
   const bez = (a, m, b, u) => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * m[0] + u * u * b[0], v * v * a[1] + 2 * v * u * m[1] + u * u * b[1]]; };
 
   function grow() {
-    const d = Math.min(2, devicePixelRatio), box = canvas.getBoundingClientRect(), at = heart.getBoundingClientRect(), r = rand(29); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * d; canvas.height = h * d; c.setTransform(d, 0, 0, d, 0, 0);
+    dpr = Math.min(2, devicePixelRatio); const box = canvas.getBoundingClientRect(), at = heart.getBoundingClientRect(), r = rand(29); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const gap = w < 760 ? 88 : 122, X = at.left + at.width / 2 - box.left, Y = at.top + at.height / 2 - box.top, text = [...canvas.parentElement.querySelectorAll("h2, .duo, .serif")].map((e) => { const b = e.getBoundingClientRect(); return [b.left - box.left, b.top - box.top, b.right - box.left, b.bottom - box.top]; });
     R = heart.clientWidth * 0.27; cells = [{ core: true, x: X, y: Y, px: X, py: Y, hit: 0, near: 0, dim: 1 }]; links = []; roots = []; sparks = []; hits = [];
     for (let n = 0; n < 1100; n++) {
@@ -150,7 +150,9 @@ function neurons(canvas, heart) {
   }
 
   const paint = (now) => {
-    if (now && now > last && now - last < pace) return; const dt = Math.min(0.06, Math.max(0, (now - last) / 1000)); last = now; c.globalAlpha = 1; c.clearRect(0, 0, w, h); c.lineCap = c.lineJoin = "round";
+    if (now && now > last && now - last < pace) return; const dt = Math.min(0.06, Math.max(0, (now - last) / 1000)); last = now; if (dpr !== Math.min(2, devicePixelRatio)) grow();
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, canvas.width, canvas.height); c.setTransform(dpr, 0, 0, dpr, 0, 0); // set every frame: the browser forgets it when graphics restart or the page moves to another screen
+    c.lineCap = c.lineJoin = "round";
     const t = now / 1000, light = document.documentElement.dataset.theme === "light", ink = light ? "#4b4843" : "#c9c5bb", hot = light ? "#c2441a" : "#ff8a58", add = light ? "source-over" : "lighter", B = now ? breathAt(t) : 0.5, X = cells[0].x, Y = cells[0].y;
     if (now && now > next) { const far = cells.map((_, i) => i).filter((i) => cells[i].far > 1); if (far.length) fire(far[Math.floor(Math.random() * far.length)]); next = now + 700 + Math.random() * 900; }
     energy *= Math.exp(-dt * 0.95); pull += (-push * 120 - pull * 9) * dt; push += pull * dt; since += dt; hits = hits.filter((q) => (q.age += dt) < 1.6);
@@ -191,6 +193,7 @@ function neurons(canvas, heart) {
     }
     sparks = sparks.filter((s) => !s.done); c.globalAlpha = 1;
   };
-  new ResizeObserver(() => { grow(); last = -99; paint(still.matches ? 0 : performance.now()); }).observe(canvas);
+  const again = () => { grow(); last = -99; paint(still.matches ? 0 : performance.now()); };
+  new ResizeObserver(again).observe(canvas); canvas.addEventListener("contextrestored", again);
   return paint;
 }
