@@ -4,7 +4,7 @@
 
 const SITE = {
   name: "Yash Patel", role: "AI Engineer", place: "Ahmedabad, India", timezone: "Asia/Kolkata",
-  hours: [12, 21],   // dummy: the hours you work, in your own time
+  hours: [12, 21],   // dummy: the hours you are at your desk, in your own time. The time card uses them.
   email: "yashsanjaykumarpatel@gmail.com",
   linkedin: "https://www.linkedin.com/in/yashsanjaykumarpatel/",
   github: "https://github.com/yashspatel",
@@ -16,7 +16,7 @@ const ALL_PROJECTS = [
     id: "splitwise", name: "Splitwise MCP", kind: "MCP server", label: "Open source", tint: ["#0e4735", "#05130e"], accent: "#5fe0ae",
     title: "A month of bills, one approval",
     blurb: "Give your AI app a photo of your shared bills. It works out every share, shows you one preview, and saves only what you approve.",
-    points: ["Up to 50 expenses in one preview", "The server asks you, so the AI can't approve its own work", "Code splits every bill to the cent, not the model", "Tested with real models, graded on what was saved"],
+    points: ["Up to 50 expenses in one preview", "The server asks you, so the AI can't approve its own work", "Code splits every bill to the cent, not the model", "Tested with live models, graded on what was saved"],
     stack: ["Python", "FastMCP", "MCP", "Pytest"],
     links: [["View on GitHub", "https://github.com/yashspatel/splitwise-mcp-server"], ["Project page", "https://yashspatel.github.io/splitwise-mcp-server/"]],
     problem: "I kept a month of shared bills in a note. The people change on almost every line, so entering it by hand means picking the payer, picking the people and checking the split, again and again. An AI can read the note, but these are other people's debts, so it shouldn't be trusted to do the maths or press save.",
@@ -27,7 +27,7 @@ const ALL_PROJECTS = [
     gallery: [["projects/splitwise/balances.webp", "Who owes whom", "You owe Riya 63.80, Harsh owes you 23.72 and Sara owes you 223.20"], ["projects/splitwise/uneven.webp", "Receipts split by item", "A 248.40 Costco receipt: 150 for you, 60 for Riya and 38.40 for Sara"], ["projects/splitwise/expenses.webp", "Biggest bills", "Groceries 579, Italian restaurant 367 and Costco 248.40"], ["projects/splitwise/summary.webp", "Monthly spending", "Your share is 609.08 of 1,888.45, over 12 expenses"]],
     results: { intro: "19 tasks, three runs each, against a fake Splitwise. Each run is graded on what was saved, not on how the answer sounded. Some tasks try to break it, such as two friends called Tom, or instructions hidden in an expense.",
       head: ["Model", "Runs passed", "12-line note"], rows: [["Claude Haiku 5.5", "57 of 57", "3 of 3"], ["Claude Sonnet 5.6", "56 of 57", "3 of 3"]],
-      note: "In the one failed run, the split was right but the model asked again instead of saving. The tests use neat notes. Real handwriting is harder to read, so always check the preview." },
+      note: "In the one failed run, the split was right but the model asked again instead of saving. The tests use neat notes. Everyday handwriting is harder to read, so always check the preview." },
     fine: "People and amounts are invented. This is an unofficial project, not affiliated with Splitwise."
   },
   {
@@ -46,7 +46,7 @@ const ALL_PROJECTS = [
     results: { intro: "25 made-up resumes, read by the offline rules. I counted how many details were found, and how many wrong ones had no warning. All 25 stopped for a person.",
       head: ["Resumes", "Details found", "Wrong, no warning"], rows: [["Familiar layouts, 7", "100%", "0"], ["Scanned pages, 6", "92%", "0"], ["Trick resumes, 3", "100%", "0"], ["Unfamiliar layouts, 9", "37%", "5"]],
       note: "Unfamiliar layouts are the weak spot, and the reason a person checks every record. There is also an OpenAI mode, but I have only tested it with stand-in replies, so I have no accuracy numbers for it." },
-    fine: "People, resumes and the company are invented. It has not had the security and privacy review that real applicants' data would need."
+    fine: "People, resumes and the company are invented. It has not had the security and privacy review that applicants' data would need."
   },
   {
     id: "weed", name: "Weed Detection", kind: "Computer vision", label: "Public code", tint: ["#4a3a10", "#141005"], accent: "#ffb35c",
@@ -57,7 +57,7 @@ const ALL_PROJECTS = [
     links: [["View on GitHub", "https://github.com/yashspatel/WeedDetection-Using-YOLOv8-Instance-Segmentation"]],
     problem: "Weeds and grass are both green and grow into each other. A box around a weed also covers the plants beside it, so this project marks the outline instead.",
     steps: [["Upload", "Choose a video in the web app."], ["Detect", "YOLOv8 looks for weeds in each frame and skips the ones it isn't confident about."], ["Mark", "Each weed gets an outline, a box and a confidence score."], ["Download", "Save the finished video, or find it later in the history page."]],
-    choices: [["Outlines over boxes", "They show the real shape, but every training image needs more careful labelling."], ["A web app over a script", "Anyone can try it, but a long video has to finish processing before the page responds."]],
+    choices: [["Outlines over boxes", "They show the exact shape, but every training image needs more careful labelling."], ["A web app over a script", "Anyone can try it, but a long video has to finish processing before the page responds."]],
     galleryTitle: "Screenshots",
     gallery: [["projects/weed/upload.webp", "The upload page", "A web page titled Upload a Video with a file picker and a Submit button"], ["projects/weed/frame-2.webp", "A frame from the output", "Weeds in dry grass outlined in red, each with a confidence score"]],
     measure: "Accuracy on images the model has never seen, and time per frame. I haven't published those numbers yet."
@@ -66,19 +66,19 @@ const ALL_PROJECTS = [
     id: "stillpath", name: "Stillpath", kind: "Video stabilizer", label: "Open source", tint: ["#28407a", "#080d1b"], accent: "#8fb4ff",
     title: "Shaky in, steady out",
     blurb: "Takes the shake out of handheld video on your own computer. It keeps the movements you meant to make, and nothing is uploaded.",
-    points: ["Follows about 300 points to find how the camera moved", "Plans the smoothest path for the whole clip at once", "Never crops more than the limit you set", "Removed 76% of the shake across 8 real walking clips"],
+    points: ["Follows about 300 points to find how the camera moved", "Plans the smoothest path for the whole clip at once", "Never crops more than the limit you set", "Removed 76% of the shake across 8 walking clips"],
     stack: ["Python", "OpenCV", "SciPy", "FFmpeg"],
     links: [["View on GitHub", "https://github.com/yashspatel/stillpath"], ["Project page", "https://yashspatel.github.io/stillpath/"]],
     problem: "Some moments can't be filmed again. Online stabilizers need you to upload the clip, and simple ones drag behind a pan and then catch up. The hard part is telling the shake from the movement you meant.",
     compare: "A mountain and forest scene. The left side shakes as filmed, and the right side is the same clip after Stillpath.",
-    steps: [["Measure", "It follows points from frame to frame. Points on people walking past are outvoted, and the rest show how the camera moved."], ["Plan", "It finds the smoothest path that stays near the real one and inside your crop limit."], ["Draw", "Each frame is moved onto that path once, so detail is kept. Sound, length and resolution stay the same."]],
+    steps: [["Measure", "It follows points from frame to frame. Points on people walking past are outvoted, and the rest show how the camera moved."], ["Plan", "It finds the smoothest path that stays near the original and inside your crop limit."], ["Draw", "Each frame is moved onto that path once, so detail is kept. Sound, length and resolution stay the same."]],
     diagram: ["projects/stillpath/interface.webp", 1400, 1010, "The Stillpath window: original and stabilized videos side by side, with sliders for smoothness and cropping, and a graph of the camera path"],
     diagramTitle: "The app",
     choices: [["Maths over a model", "Not every problem needs AI. This one has a single best answer, so I solve for it. In return, it can't paint in missing edges, so it crops them."], ["The whole clip over live", "Looking ahead means it doesn't lag behind a pan. It also means it can't run while you film."], ["Less smoothing over black edges", "At your crop limit it smooths less instead of showing the border. Running clips need a higher limit."], ["Your computer over the cloud", "Private videos stay private, but you have to install it first."]],
     results: { intro: "Ten handheld clips from a public research set (Liu et al., 2013), tracked again after stabilizing to measure the shake that was left.",
       head: ["Clips", "Shake removed", "Crop limit"], rows: [["Walking, 8 clips", "76%", "20%"], ["Running, 2 clips", "62%", "20%"], ["Running, 2 clips", "85%", "30%"]],
-      note: "On generated clips it left 0.5 px of shake, against 1.8 px for FFmpeg's vidstab, but it crops more: 6.6% against 4.7%. One setting was tuned on the ten real clips, so expect a little less on yours." },
-    fine: "The demo scene is drawn by a script. The steady side is Stillpath's real output at its default settings."
+      note: "On generated clips it left 0.5 px of shake, against 1.8 px for FFmpeg's vidstab, but it crops more: 6.6% against 4.7%. One setting was tuned on the same ten clips, so expect a little less on yours." },
+    fine: "The demo scene is drawn by a script. The steady side is Stillpath's own output at its default settings."
   },
   {
     id: "relay", name: "Relay", kind: "Agent system", sample: true, tint: ["#5a2412", "#170a06"], accent: "#ff8a5c",
@@ -109,7 +109,7 @@ const ALL_PROJECTS = [
     points: ["Runs on every pull request", "Compares each result with the last release", "Mixes exact checks with model grading", "Holds the release when something slips"],
     stack: ["Python", "Pydantic", "GitHub Actions", "Docker"],
     problem: "Prompt edits feel harmless. One extra sentence can fix the case in front of you and quietly break ten others.",
-    steps: [["Collect", "Real failures become permanent test cases."], ["Run", "Old and new prompts answer the same set."], ["Grade", "Rules check what can be checked; a model grades the rest."], ["Gate", "Any regression blocks the merge and names the case."]],
+    steps: [["Collect", "Past failures become permanent test cases."], ["Run", "Old and new prompts answer the same set."], ["Grade", "Rules check what can be checked; a model grades the rest."], ["Gate", "Any regression blocks the merge and names the case."]],
     choices: [["Compare, don't score", "A change from the last release says more than one overall number."], ["Small fast set, large slow set", "Quick feedback on each edit, full coverage each night."]],
     measure: "Regressions caught before release, and agreement between the grading model and a person."
   },
@@ -121,7 +121,7 @@ const ALL_PROJECTS = [
     stack: ["FastAPI", "Redis", "scikit-learn", "Docker"],
     problem: "Sending everything to the biggest model is simple and wasteful. Sending everything to the smallest one fails on the questions that matter.",
     steps: [["Read", "A small classifier estimates difficulty from the request."], ["Route", "The request goes to the cheapest suitable model."], ["Check", "Low-confidence answers are retried one size up."], ["Learn", "Retries become training data for the classifier."]],
-    choices: [["A trained router over fixed rules", "Adapts to real traffic, but needs labelled examples."], ["Retry over perfect routing", "Mistakes cost a second call instead of a bad answer."]],
+    choices: [["A trained router over fixed rules", "Adapts to live traffic, but needs labelled examples."], ["Retry over perfect routing", "Mistakes cost a second call instead of a bad answer."]],
     measure: "Cost per solved request, retry rate, and quality compared with always using the largest model."
   },
   {
@@ -151,7 +151,7 @@ const EDUCATION = [["Postgraduate Diploma, Big Data Analytics", "Lambton College
 // [name, group]
 // [name, group, logo file]. A "!" marks a black logo, which turns white on the dark theme.
 const TOOLS = [
-  ["LangGraph", "Agents", "!langgraph"], ["LangChain", "Agents", "!langchain"], ["MCP", "Agents", "!modelcontextprotocol"], ["FastMCP", "Agents", "fastmcp"], ["RAG", "Agents", "!own-rag"], ["Graph RAG", "Agents", "!own-graph"], ["Prompt design", "Agents", "!own-prompt"], ["LLM evals", "Agents", "!own-evals"], ["TypeSafe JEV", "Agents", "!own-types"],
+  ["LangGraph", "Agents", "!langgraph"], ["LangChain", "Agents", "!langchain"], ["MCP", "Agents", "!modelcontextprotocol"], ["FastMCP", "Agents", "fastmcp"], ["RAG", "Agents", "!own-rag"], ["Graph RAG", "Agents", "!own-graph"], ["Prompt design", "Agents", "!own-prompt"], ["LLM evals", "Agents", "!own-evals"],
   ["PyTorch", "Models", "pytorch"], ["TensorFlow", "Models", "tensorflow"], ["scikit-learn", "Models", "scikitlearn"], ["YOLOv8", "Models", "!yolo"], ["OCR", "Models", "!own-ocr"], ["pandas", "Models", "!pandas"], ["NumPy", "Models", "numpy"],
   ["FAISS", "Data", "!meta"], ["ChromaDB", "Data", "chroma"], ["PostgreSQL", "Data", "postgresql"], ["Neo4j", "Data", "neo4j"], ["MongoDB", "Data", "mongodb"], ["MySQL", "Data", "!mysql"],
   ["Python", "Backend", "python"], ["FastAPI", "Backend", "fastapi"], ["Flask", "Backend", "!flask"], ["Django", "Backend", "!django"], ["JavaScript", "Backend", "javascript"], ["Docker", "Backend", "docker"], ["AWS", "Backend", "!aws"], ["Azure", "Backend", "azure"], ["GCP", "Backend", "googlecloud"], ["GitHub", "Backend", "!github"]
@@ -168,7 +168,19 @@ const ALL_WRITING = [
 ];
 const WRITING = ALL_WRITING.filter((w) => !w.hidden);
 
-const RULES = ["Measure first, then change the prompt.", "Ask before you write to anything real.", "Try the small model first."];
+// The back of the ID badge.
+const BADGE = [["Based in", "Ahmedabad, India"], ["Builds", "Agents, RAG and evals"], ["Before AI", "Data and machine learning"], ["Studied in", "India and Canada"], ["Open to", "AI roles and project work"]];
+
+// The wall of notes. Visitors write one on GitHub, and it shows here once you add the label to it. Nothing here is made up.
+const WALL = { repo: "yashspatel/yashspatel.github.io", label: "wall" };
+
+// Written recommendations. They always stay first on the wall. Quotes are word for word; "…" marks a cut. Message, name and designation only: no photos or links, for their privacy.
+const RECS = [
+  { who: "Sina Khosravi", role: "Founder and CEO, Enkiube",
+    text: "I highly recommend Yash as a talented individual based on his exceptional contributions during his tenure at Enkiube Technologies. … His ability to quickly grasp complex concepts and his strong analytical thinking greatly contributed to the progress of these projects." },
+  { who: "Dr. Olga Shugurova", role: "Researcher and educational leader",
+    text: "Yash consistently demonstrates a hardworking and diligent nature, approaching tasks with both intelligence and resourcefulness. I have had the privilege of witnessing Yash's strong soft skills firsthand, including effective communication, adaptability, teamwork, and the ability to explain complex concepts to diverse audiences." },
+];
 
 // The temperature sentence. Each slot lists [word, score]; a higher score is more likely.
 const SENTENCE = ["I build", [["agents", 5], ["tools", 3.4], ["robots", 1.6], ["sandwiches", .2]], "that", [["check", 5], ["explain", 3.6], ["question", 2.4], ["serenade", 0]], "their work,", [["ask", 5], ["pause", 3.8], ["whistle", .6], ["negotiate", 1.4]], "before they", [["act", 5], ["reply", 3.5], ["leap", 1.2], ["evaporate", 0]], "and know when to", [["stop", 5], ["wait", 3.9], ["improvise", 1.3], ["moonwalk", .1]]];

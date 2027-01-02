@@ -21,7 +21,7 @@
 <script>try{const t=localStorage.getItem('p2-theme')||'dark';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;700;800&family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css?v=1d1ffb24">
+<link rel="stylesheet" href="style.css?v=5a424d4d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,13 +50,13 @@
   <section class="hero" data-nav="#top">
     <div class="top">
       <div><h1 id="headline" aria-label="I build AI agents, from prompt to production"><span aria-hidden="true">I build AI agents,<br>from prompt to production</span></h1><p class="k">Remote · India · Open to work</p></div>
-      <button class="chip" id="chip" aria-label="Ask this site a question"><span class="lead"><b id="typed">Ask this site</b><small>Answers with a source</small></span><svg id="chip-art" viewBox="-150 -92 300 200" aria-hidden="true"></svg></button>
+      <button class="chip" id="chip" aria-label="Ask this site a question"><span class="lead"><b id="typed">Ask this site</b><small>Answers with a source</small></span><svg id="chip-art" viewBox="-87 -18 280 182" aria-hidden="true"></svg></button>
     </div>
     <div class="mid">
       <div id="route">
-        <p class="k g-title">Ask the graph about me</p>
-        <div id="graph" role="group" aria-label="A graph that sends a question to the right part of this portfolio. Choose a node to ask about it."></div>
-        <div><form id="g-form"><input id="g-q" maxlength="120" autocomplete="off" aria-label="Ask anything about Yash" placeholder="Ask anything about me"><button aria-label="Run the graph"><svg width="18" height="18"><use href="#arrow"/></svg></button></form><p class="g-note">Keyword matching stands in for the JEV model here.</p></div>
+        <p class="k g-title">Ask about me</p>
+        <div id="graph" role="group" aria-label="Your question goes to the part of this portfolio that answers it. Choose a topic to ask about it."></div>
+        <div><form id="g-form"><input id="g-q" maxlength="120" autocomplete="off" aria-label="Ask anything about Yash" placeholder="Ask anything about me"><button aria-label="Run the graph"><svg width="18" height="18"><use href="#arrow"/></svg></button></form><p class="g-note">Or tap a topic. Answers come from this page.</p></div>
         <p id="g-ans"></p>
       </div>
       <p class="who"><span>AI Engineer</span><b>Yash <br>Patel</b></p>
@@ -74,7 +74,7 @@
     <div class="st-grid">
       <div class="st-steps">
         <article class="st-step" data-s="0"><p class="k">The start</p><h3>The demo takes an afternoon.</h3><p>Today anyone can ask AI to build a chatbot. It answers the first question well, so it looks finished.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
-        <article class="st-step" data-s="1"><p class="k">Real users</p><h3>Then real people use it.</h3><p>Someone tricks it into sharing private data. It invents a returns policy. Every small message costs as much as a big one. And nothing warns you.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
+        <article class="st-step" data-s="1"><p class="k">Users</p><h3>Then people use it.</h3><p>Someone tricks it into sharing private data. It invents a returns policy. Every small message costs as much as a big one. And nothing warns you.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
         <article class="st-step" data-s="2"><p class="k">With me</p><h3>I put the guardrails in.</h3><p>I decide what the AI can see, what it can do and when it must ask a person. Its answers come from your documents, with the source shown. I test it with attacks before strangers do.</p><div class="st-stage st-inline" aria-hidden="true"></div></article>
         <article class="st-step" data-s="3"><p class="k">The bill</p><h3>Then I cut what it costs to run.</h3><p>I send only what the question needs, reuse what repeats, and give easy questions to a smaller model. Tests check that the answers stay good.</p><a class="goo" href="#contact"><span class="blob" aria-hidden="true"><span class="body"></span><span class="bead"></span></span><span class="word">Get in touch</span><span class="tip" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a><div class="st-stage st-inline" aria-hidden="true"></div></article>
       </div>
@@ -86,7 +86,10 @@
     <article class="tile w7" id="t-evals"><p class="k">How I work</p><h3>Evals first, then ship</h3><svg id="ribbon" viewBox="0 0 560 330" aria-hidden="true"></svg><p class="k foot">Spec → Evals → Shipped</p></article>
     <article class="tile w6"><p class="k">Daily drivers</p><h3>The stack behind what I build</h3><div id="rows"></div><div class="chips" id="tool-filter" role="group" aria-label="Filter tools"></div></article>
     <article class="tile w4" id="t-stack"><p class="k">What you get</p><h3>An AI system, not just a prompt</h3><svg id="stack" viewBox="-190 -118 380 236" role="img" aria-label="Five layers: agent design, retrieval, evals, guardrails and monitoring"></svg></article>
-    <article class="tile w4"><p class="k">Remote, worldwide</p><h3>Based in India, overlapping with your hours</h3><div id="hours" aria-hidden="true"></div><div class="line"><div class="chips" id="zones" role="group" aria-label="Compare with a city"></div></div><p class="k" id="overlap" aria-live="polite"></p></article>
+    <article class="tile w4" id="t-time"><p class="k">Talk to me</p><h3>Drag the sun to a time that suits you</h3>
+      <div id="sky"><span class="stars" aria-hidden="true"></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="s-all"/><path class="s-mine"/></svg><i id="sun" aria-hidden="true"></i><input type="range" id="when" min="0" max="47" step="1" aria-label="Time of day for you"></div>
+      <div class="two-times"><p><small>Your time</small><b id="t-you"></b></p><p><small>My time, India</small><b id="t-me"></b></p></div>
+      <div class="t-foot"><p id="t-say" aria-live="polite"></p><a class="btn" id="t-ask"></a></div></article>
     <article class="tile w4"><p class="k">Workstation</p><h3>Always open on my desk</h3><div id="apps"></div><p class="k foot">Move across to magnify</p></article>
   </section>
 
@@ -110,13 +113,13 @@
       <div class="gauge"><label for="temp">Temperature</label><output id="temp-out" for="temp">0.0</output><div class="tube"><input type="range" id="temp" min="0" max="2" step="0.1" value="0"></div>
         <p class="hand">turn it up<svg viewBox="0 0 70 40" width="62" aria-hidden="true"><path pathLength="1" d="M4 30C22 38 44 32 58 10M46 12l13-4 4 13"/></svg></p></div>
       <div class="hang" id="hang"><div id="badge"><div class="strap"><span></span></div><div class="clasp"><i></i></div>
-        <button class="card" id="flip" aria-label="Flip the badge"><span class="side back"><svg width="92" height="92"><use href="#logo"/></svg><small>Yash Patel</small></span><span class="side front"><span class="face" id="face"></span><b>Yash Patel</b><small>AI Engineer</small></span></button></div><p class="tapit" aria-hidden="true">tap it</p></div>
+        <button class="card" id="flip" aria-label="Flip the badge"><span class="side back"><span class="b-top"><svg width="34" height="34"><use href="#logo"/></svg><span>Yash Patel<small>AI Engineer</small></span></span><span class="b-rows" id="b-rows"></span><span class="b-foot">If found, offer a good problem.</span></span><span class="side front"><span class="face" id="face"></span><b>Yash Patel</b><small>AI Engineer</small></span></button></div><p class="tapit" aria-hidden="true">tap it</p></div>
     </div>
   </section>
   <div class="band"></div>
 
   <section id="experience" data-nav="#about">
-    <div class="title left"><div><p class="k">Behind the code</p><h2>Where I <em>learned</em> it</h2></div><figure class="snap"><img src="photos/toronto.jpg" width="720" height="664" loading="lazy" alt="Yash Patel outdoors with the Toronto skyline behind"><figcaption>Toronto</figcaption></figure></div>
+    <div class="title left"><div><p class="k">Behind the code</p><h2>Where I <em>learned</em> it</h2></div></div>
     <div id="jobs"></div>
   </section>
   <div class="band"></div>
@@ -130,15 +133,17 @@
   <section id="explore" data-nav="#explore">
     <div class="title"><p class="k">My site</p><h2>Explore, experiment<br><em>and say hello</em></h2></div>
     <div class="bento weave">
-      <article class="tile w4"><p class="k">Ask this site</p><h3>Search it like an assistant</h3><div class="ask-mini"><button data-q="Does Yash know RAG?">Does Yash know RAG?</button><button data-q="Where has he worked?">Where has he worked?</button><button data-q="What is Splitwise MCP?">What is Splitwise MCP?</button></div><button class="more-go" id="open-ask" aria-label="Open Ask this site"><svg width="20" height="20"><use href="#arrow"/></svg></button></article>
-      <article class="tile w9" id="t-line"><p class="k">Working rules</p><h3>Pinned where I can see them</h3><div id="notes"></div><form id="pin"><input id="pin-text" maxlength="60" placeholder="Pin a note of your own" aria-label="Pin a note of your own"><button class="btn">Pin it</button></form><p class="note">Your notes stay in this browser. Nobody else sees them.</p></article>
+      <article class="tile w4"><p class="k">Ask this site</p><h3>Search it like an assistant</h3><div class="ask-mini"><button data-q="Does Yash know RAG?">Does Yash know RAG?</button><button data-q="Where has Yash worked?">Where has Yash worked?</button><button data-q="What is Splitwise MCP?">What is Splitwise MCP?</button></div><button class="more-go" id="open-ask" aria-label="Open Ask this site"><svg width="20" height="20"><use href="#arrow"/></svg></button></article>
+      <article class="tile w9" id="t-wall"><p class="k">Wall of notes</p><h3>What people say about working with me</h3>
+        <div id="notes" role="region" aria-label="Recommendations and notes" tabindex="0"></div>
+        <details id="leave"><summary>Leave a note too</summary><form id="sign"><textarea id="sign-text" maxlength="240" rows="3" placeholder="What should people know?" aria-label="Your note" required></textarea><input id="sign-who" maxlength="60" placeholder="Name, designation" aria-label="Your name and designation, separated by a comma" autocomplete="name"><div><button class="btn main">Post with GitHub</button><button class="textb" type="button" id="sign-mail">Email it instead</button></div><p class="note">Notes are public and appear after a quick review. Posting needs a GitHub account.</p></form></details></article>
     </div>
   </section>
   <div class="band"></div>
 
   <section id="contact" class="weave" data-nav="#contact">
     <canvas id="field" aria-hidden="true"></canvas>
-    <svg id="wings" viewBox="-170 -64 340 128" aria-hidden="true"></svg>
+    <svg id="core" viewBox="-90 -90 180 180" aria-hidden="true"></svg>
     <h2>Got an idea worth <b>building?</b><br>Let's talk it <b>through</b></h2>
     <p class="duo"><a class="goo large" id="mail"><span class="blob" aria-hidden="true"><span class="body"></span><span class="bead"></span></span><span class="word">Get in touch</span><span class="tip" aria-hidden="true"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span></a></p>
     <p class="serif">I'm open to AI Engineer roles and project work.</p><p class="note">Tell me what you're working on.</p>
@@ -154,10 +159,11 @@
     <div><h2 class="k">Social</h2><a id="li2">LinkedIn</a><a id="gh2">GitHub</a></div>
     <div class="end"><h2 class="k">Local time</h2><p id="clock"></p><h2 class="k">Email</h2><button id="copy" aria-live="polite"></button></div>
   </div>
-  <div class="base"><span>© 2026 Yash Patel</span><button class="textb" id="sound" aria-pressed="false">Sound off</button><div class="chips" id="theme" role="group" aria-label="Theme"><button data-t="light">Light</button><button data-t="system">System</button><button data-t="dark">Dark</button></div></div>
+  <div class="base"><span>© <span id="year">2026</span> Yash Patel</span><button class="textb" id="sound" aria-pressed="false">Sound off</button><div class="chips" id="theme" role="group" aria-label="Theme"><button data-t="light">Light</button><button data-t="system">System</button><button data-t="dark">Dark</button></div></div>
   <p class="giant" id="giant" aria-hidden="true"></p>
 </div></footer>
 
+<div id="thumb" role="group" aria-label="Quick actions" hidden><button id="th-save"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.600"/><path d="M3.500 19.500c.7-4 3-5.800 6.500-5.800 1.500 0 2.800.3 3.800 1M18 14v6M15 17h6"/></svg>Save contact</button><button id="th-share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V20h14v-7.500"/></svg><span>Share</span></button><button id="th-ask"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Ask</button></div>
 <p id="sound-tip" aria-hidden="true" hidden>Click anywhere to turn on sound</p>
 <div id="cursor" popover="manual" aria-hidden="true"><i></i></div><div id="cursor-tag" aria-hidden="true"><span>View project</span></div>
 
@@ -166,6 +172,6 @@
 <dialog id="ask" aria-label="Ask this site"><div class="ask-top"><div><strong>Ask this site</strong><small>Searches the text on this page. No AI model is called.</small></div><button class="textb" data-close>Close</button></div><div id="chat" role="log"></div><form id="ask-form"><input id="ask-q" placeholder="Ask about skills, work or projects" aria-label="Your question" autocomplete="off"><button class="btn white" aria-label="Ask"><svg width="20" height="20"><use href="#arrow"/></svg></button></form></dialog>
 
 <noscript><p style="padding:24px">This site needs JavaScript. Email: yashsanjaykumarpatel@gmail.com</p></noscript>
-<script src="data.js?v=e731d4d8"></script><script src="art.js?v=7b39fbde"></script><script src="app.js?v=1dfd4687"></script>
+<script src="data.js?v=6109a667"></script><script src="art.js?v=84e5c6ae"></script><script src="app.js?v=80bf60a1"></script>
 </body>
 </html>

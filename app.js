@@ -62,6 +62,7 @@ function cue(name, { emphasis = "normal", volume = 1 } = {}) {
   setTimeout(() => bus.disconnect(), 900);
 }
 const showSound = () => { $("#sound").setAttribute("aria-pressed", soundOn); $("#sound").textContent = soundOn ? "Sound on" : "Sound off"; };
+const buzz = (ms = 8) => { if (soundOn && navigator.userActivation?.hasBeenActive && matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(ms); }; // a tiny tap you can feel, on phones that support it
 async function toggleSound() {
   soundOn = !soundOn; showSound(); $("#sound-tip").hidden = true; try { localStorage.setItem("p2-sound", soundOn ? "on" : "off"); } catch {}
   if (soundOn) { wake(); await audio?.resume(); cue("toggle"); }
@@ -79,23 +80,25 @@ addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && soundO
   });
   document.addEventListener("click", (e) => {
     const el = target(e); if (!el || el.id === "sound" || el.matches(".app")) return;
-    cue(el.matches("[data-close]") ? "close" : el.closest(".chips") ? "toggle" : el.matches("a") ? "select" : "tap");
+    buzz(); cue(el.matches("[data-close]") ? "close" : el.closest(".chips") ? "toggle" : el.matches("a") ? "select" : "tap");
   });
 }
 
 /* ---------- opening screen ---------- */
 document.documentElement.classList.add("inked");
-$("#chip-art").innerHTML = chipArt();
+$("#chip-art").innerHTML = keyboardArt();
 {
-  const cells = $$(".cell"), hit = { x: -9, y: -9 }; let idle = 0;
-  $("#chip").onpointermove = (e) => { const c = e.target.closest(".cell"); if (c) { if (e.pointerType === "mouse" && (hit.x !== +c.dataset.x || hit.y !== +c.dataset.y)) cue("type", { emphasis: "subtle", volume: 0.5 }); /* a key sound for each new key */ hit.x = +c.dataset.x; hit.y = +c.dataset.y; idle = performance.now(); } };
-  $("#chip").onpointerleave = () => { hit.x = -9; };
-  whileVisible($("#chip"), (now) => cells.forEach((c) => { const x = +c.dataset.x, y = +c.dataset.y, d = Math.hypot(x - hit.x, y - hit.y), z = hit.x >= 0 ? Math.max(0, 11 - d * 5) : 3 + Math.sin(now / 700 - x * 0.8 - y * 0.6) * 3; if (!c.classList.contains("up")) c.style.translate = `0 ${-z.toFixed(1)}px`; }));
-  addEventListener("keydown", (e) => { if (scrollY > innerHeight || e.repeat) return; const c = cells[e.keyCode % cells.length]; c.classList.add("up"); c.style.translate = "0 3px"; setTimeout(() => c.classList.remove("up"), 260); }); // each key presses a cell
-}
-{
+  const cells = $$(".cell"), hit = { x: -9, y: -9 }, chip = $("#chip");
+  const strike = (k) => { const c = cells.find((x) => x.dataset.k.toLowerCase() === k.toLowerCase()); if (!c) return; c.classList.add("down"); setTimeout(() => c.classList.remove("down"), 150); };
+  const lean = () => cells.forEach((c) => { const d = Math.hypot(c.dataset.x - hit.x, c.dataset.y - hit.y); c.style.translate = hit.x < 0 ? "" : `0 ${d < 0.01 ? 5 : Math.max(0, 2.4 - d).toFixed(1)}px`; c.classList.toggle("lit", d < 0.01); });
+  chip.onpointermove = (e) => { const c = e.target.closest(".cell"); if (!c || (hit.x === +c.dataset.x && hit.y === +c.dataset.y)) return; cue("type", { emphasis: "subtle", volume: 0.5 }); if (e.pointerType !== "mouse") buzz(4); hit.x = +c.dataset.x; hit.y = +c.dataset.y; lean(); }; // a key sound for each new key
+  chip.onpointerleave = chip.onpointercancel = () => { hit.x = -9; lean(); };
+  chip.onpointerdown = (e) => { const c = e.target.closest(".cell"); if (c) { strike(c.dataset.k); if (e.pointerType !== "mouse") cue("type"); } };
+  let inView = false; onScreen(chip, (v) => { inView = v; });
+  const touch = matchMedia("(pointer: coarse)").matches, type = (k) => { strike(k); if (touch && inView && !$("dialog[open]")) cue("type", { volume: k === "Enter" ? 0.55 : 0.38 }); }; // on phones and tablets the typing can be heard
+  addEventListener("keydown", (e) => { if (scrollY < innerHeight && !e.repeat) strike(e.key); }); // your own keyboard presses the same keys
   const LINES = ["Ask this site", "Try me", "What does Yash do?"]; let n = 0;
-  if (!still.matches) (async () => { for (;;) { await wait(3600); while (document.hidden || scrollY > innerHeight) await wait(800); const el = $("#typed"); while (el.textContent.length > 1) { el.textContent = el.textContent.slice(0, -1); await wait(32); } const next = LINES[++n % 3]; for (let i = 1; i <= next.length; i++) { el.textContent = next.slice(0, i); await wait(62); } } })();
+  if (!still.matches) (async () => { for (;;) { await wait(3600); while (document.hidden || scrollY > innerHeight) await wait(800); const el = $("#typed"); while (el.textContent.length) { type("Backspace"); el.textContent = el.textContent.slice(0, -1); await wait(46); } await wait(200); const next = LINES[++n % 3]; for (let i = 1; i <= next.length; i++) { type(next[i - 1]); el.textContent = next.slice(0, i); await wait(95); } type("Enter"); } })(); // the keyboard types the words beside it
 }
 
 /* ---------- menu bar ---------- */
@@ -113,7 +116,7 @@ onScreen($(".hero"), (v) => $(".logo").classList.toggle("past", !v), { rootMargi
     });
   }
 }
-const MORE = [["Experience", "Where I learned it", "#experience", "#ffb35c", "#c2541c"], ["Explore", "Working rules and notes", "#explore", "#ff7fa6", "#a32857"], ["Ask this site", "Answers with a source", "ask", "#58c8e2", "#125a86"]];
+const MORE = [["Experience", "Where I learned it", "#experience", "#ffb35c", "#c2541c"], ["Explore", "Ask, or leave a note", "#explore", "#ff7fa6", "#a32857"], ["Ask this site", "Answers with a source", "ask", "#58c8e2", "#125a86"]];
 panel.innerHTML = `<div class="m-links">${[["Home", "#top"], ["Work", "#work"], ["About", "#about"], ...(WRITING.length ? [["Writing", "#writing"]] : []), ["Contact", "#contact"]].map(([t, h]) => `<a class="item" href="${h}">${t}</a>`).join("")}</div>
   <div class="menu-two"><div>${MORE.map(([t, d, h, a, b], i) => `<${h === "ask" ? "button" : "a"} class="item" data-m="${i}" ${h === "ask" ? "data-ask" : `href="${h}"`} style="--a:${a};--b:${b}"><i></i><span>${t}<small>${d}</small></span></${h === "ask" ? "button" : "a"}>`).join("")}</div><div class="shot"></div></div>
   <button class="item srch" data-search><svg width="17" height="17" aria-hidden="true"><use href="#glass"/></svg>Search projects and sections<kbd>Ctrl K</kbd></button>`;
@@ -157,23 +160,36 @@ $$("[data-nav]").forEach((s) => spy.observe(s)); movePill(); document.fonts?.rea
 }
 $("#stack").innerHTML = stackArt();
 liveCard($("#t-stack"), (on) => $("#t-stack").classList.toggle("live", on));
-{
-  const CITY = [["London", "Europe/London"], ["New York", "America/New_York"], ["Dubai", "Asia/Dubai"]]; let city = CITY[0];
-  const mins = (tz) => { const [h, m] = new Date().toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" }).split(":").map(Number); return h * 60 + m; }, clock = (tz) => new Date().toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
-  $("#zones").innerHTML = CITY.map(([n], i) => `<button aria-pressed="${!i}">${n}</button>`).join("");
-  $("#hours").innerHTML = [0, 1].map(() => `<div class="hr"><span></span><b></b><div class="cells">${Array.from({ length: 24 }, (_, i) => `<i style="--n:${i}"></i>`).join("")}</div></div>`).join("");
-  const draw = () => { // each column is one hour of the day in India
-    const me = mins(SITE.timezone), gap = ((mins(city[1]) - me + 2160) % 1440) - 720, mine = (h) => h >= SITE.hours[0] && h < SITE.hours[1], theirs = (h) => { const t = (h * 60 + 30 + gap + 1440) % 1440; return t >= 540 && t < 1080; };
-    [["Ahmedabad", SITE.timezone, mine], [...city, theirs]].forEach(([n, tz, is], r) => { const row = $("#hours").children[r]; row.children[0].textContent = n; row.children[1].textContent = clock(tz); [...row.children[2].children].forEach((c, h) => { c.className = `${is(h) ? "in" : ""} ${mine(h) && theirs(h) ? "both" : ""} ${h === Math.floor(me / 60) ? "now" : ""}`; }); });
-    const n = Array.from({ length: 24 }, (_, h) => mine(h) && theirs(h)).filter(Boolean).length; $("#overlap").textContent = `${n} shared ${n === 1 ? "hour" : "hours"} with ${city[0]}`;
+{ // the sky: one day in the visitor's time. The thick part of the path is when Yash is at the desk.
+  const mine = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", sky = $("#sky"), input = $("#when"), sun = $("#sun"), local = (tz) => new Date(new Date().toLocaleString("en-US", { timeZone: tz }));
+  const gap = Math.round((local(SITE.timezone) - local(mine)) / 60000), day = 1440, wrap = (m) => ((m % day) + day) % day;
+  const say = (m) => { const t = wrap(m), h = Math.floor(t / 60); return `${h % 12 || 12}:${String(t % 60).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+  const desk = (m) => { const t = wrap(m + gap) / 60; return t >= SITE.hours[0] && t < SITE.hours[1]; }, y = (m) => 82 - 60 * Math.abs(Math.sin(((m / 60 - 6) / 12) * Math.PI)), dot = (m) => `${((m / day) * 100).toFixed(2)} ${y(m).toFixed(2)}`;
+  const line = (test) => { let d = "", on = false; for (let m = 0; m <= day; m += 10) { const t = test(Math.min(m, day - 1)); if (t) d += `${on ? "L" : "M"}${dot(m)}`; else if (on) d += `L${dot(m)}`; on = t; } return d; };
+  $(".s-all", sky).setAttribute("d", line(() => true)); $(".s-mine", sky).setAttribute("d", line(desk));
+  $(".stars", sky).innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37.7) % 100}%;top:${(i * 23.3) % 66}%"></i>`).join("");
+  // sky colours through the day: [hour, top, bottom]
+  const SKY = [[0, [10, 14, 34], [27, 34, 74]], [4.5, [18, 22, 54], [62, 50, 104]], [6.3, [58, 62, 122], [226, 132, 92]], [8.5, [44, 104, 170], [134, 180, 210]], [12, [32, 98, 176], [110, 168, 212]], [16, [46, 98, 164], [158, 168, 184]], [18.2, [66, 52, 112], [232, 112, 70]], [20, [24, 26, 64], [78, 52, 104]], [24, [10, 14, 34], [27, 34, 74]]];
+  const paint = (m) => {
+    const hr = m / 60, k = Math.max(1, SKY.findIndex((s) => s[0] >= hr)), [h0, a0, b0] = SKY[k - 1], [h1, a1, b1] = SKY[k], t = (hr - h0) / (h1 - h0), mix = (p, q) => `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join()})`;
+    sky.style.background = `linear-gradient(${mix(a0, a1)}, ${mix(b0, b1)})`; sky.style.setProperty("--night", Math.max(0, Math.min(1, hr < 12 ? 6 - hr : hr - 18.5))); sun.className = hr >= 6 && hr < 18 ? "" : "moon"; sun.style.left = `${(m / day) * 100}%`; sun.style.top = `${y(m)}%`;
   };
-  $("#zones").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; press(b, $("#zones")); city = CITY.find((c) => c[0] === b.textContent); draw(); }; draw(); setInterval(draw, 30000);
-  const foot = () => { $("#clock").textContent = `${clock(SITE.timezone)} IST, ${SITE.place}`; }; foot(); setInterval(foot, 10000);
+  const show = (m) => {
+    paint(m); const me = m + gap, h = m / 60, off = Math.floor(me / day), ok = desk(m); $("#t-you").textContent = say(m); $("#t-me").innerHTML = `${say(me)}${off ? `<small>${off > 0 ? "next day" : "day before"}</small>` : ""}`;
+    $("#t-say").textContent = ok ? (h >= 8 && h < 20 ? "Good for both of us." : "I'm at my desk, if you're awake.") : "I'm usually away from my desk.";
+    input.setAttribute("aria-valuetext", `${say(m)} for you, ${say(me)} in India`); $("#t-ask").textContent = `Ask for ${say(m)}`; $("#t-ask").classList.toggle("dim", !ok);
+    $("#t-ask").href = `mailto:${SITE.email}?subject=${encodeURIComponent("Time to talk")}&body=${encodeURIComponent(`Hi Yash,\n\nCould we talk at ${say(m)} my time (${mine.replace(/_/g, " ")})? That is ${say(me)} in India.\n\nDay that suits me: \nWhat I'm working on: `)}`;
+  };
+  const slots = Array.from({ length: 48 }, (_, i) => i * 30), good = slots.filter((m) => desk(m) && m >= 540 && m < 1080), best = good.length ? good[Math.floor(good.length / 2)] : slots.find((m) => desk(m) && m >= 420 && m < 1320) ?? slots.find(desk) ?? 720, now = Math.floor((local(mine).getHours() * 60 + local(mine).getMinutes()) / 30) * 30;
+  let touched = false; input.value = best / 30; show(best);
+  input.oninput = () => { touched = true; show(input.value * 30); cue("select", { emphasis: "subtle", volume: 0.4 }); buzz(4); };
+  if (!still.matches) once(sky, () => { const t0 = performance.now(), run = (t) => { if (touched) return; const p = Math.min(1, Math.max(0, t - t0) / 1700), e = 1 - (1 - p) ** 3; paint(now + (best - now) * e); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: 0.6 }); // the sun travels from now to a good time
+  const foot = () => { $("#clock").textContent = `${new Date().toLocaleTimeString("en-US", { timeZone: SITE.timezone, hour: "numeric", minute: "2-digit" })} IST, ${SITE.place}`; }; foot(); setInterval(foot, 10000);
 }
 $("#apps").innerHTML = DOCK.map(([name, file, colors, white]) => { const [a, b] = colors.split(","); return `<div class="app" style="--a:${a};--b:${b}" role="img" aria-label="${name}"><img src="logos/${file}.svg" alt="" draggable="false"${white ? ' class="white"' : ""}><span>${name}</span></div>`; }).join("");
 {
   const box = $("#apps"), apps = $$(".app"), near = (x) => { let best = null, bd = 40; apps.forEach((a) => { const d = Math.abs(x - (box.getBoundingClientRect().left + a.offsetLeft + a.offsetWidth / 2)); a.style.transform = `scale(${1 + Math.max(0, 0.5 - d * 0.0095)})`; if (d < bd) { bd = d; best = a; } }); apps.forEach((a) => a.classList.toggle("near", a === best)); };
-  box.onpointermove = (e) => near(e.clientX); box.onpointerleave = () => { apps.forEach((a, i) => { a.style.transform = ""; a.classList.toggle("near", i === 2); }); }; box.onpointerleave();
+  let was = null; box.onpointermove = (e) => { near(e.clientX); const n = $(".near", box); if (n !== was) { was = n; if (e.pointerType !== "mouse") { buzz(5); cue("tap", { emphasis: "subtle", volume: 0.5 }); } } }; box.onpointerdown = box.onpointermove; if (matchMedia("(hover: none)").matches) $("#apps + .foot").textContent = "Slide your finger across"; box.onpointerleave = () => { apps.forEach((a, i) => { a.style.transform = ""; a.classList.toggle("near", i === 2); }); }; box.onpointerleave();
 }
 
 /* ---------- Stillpath: one film holds the shaky and the steady version, one above the other, so they can't drift apart ---------- */
@@ -265,11 +281,11 @@ function tryFilm(box) { // the before and after slider
 function openCase(id) {
   const p = byId(id), i = PROJECTS.indexOf(p), next = PROJECTS[(i + 1) % PROJECTS.length], sheet = $("#sheet"), from = $(`#cases [data-i="${i}"] .shell .scene`), swap = sheet.open;
   const fill = () => {
-    stop(); $("#cursor-tag").classList.remove("show");
+    stop(); sheet.dataset.id = id; $("#cursor-tag").classList.remove("show");
     sheet.innerHTML = `<div class="crumb"><span class="note">Work / ${esc(p.name)}</span><button class="btn" data-close autofocus>Close</button></div><div class="s-head"><h2 id="sheet-title">${esc(p.name)}</h2><p>${esc(p.blurb)}</p>${p.links ? `<div class="s-links">${p.links.map(([t, u], i) => `<a class="btn${i ? "" : " main"}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}</div>${p.sample ? '<p class="banner">This is a concept, not a finished product. It shows how I would design and test the system.</p>' : ""}
       <div class="facts"><div><p class="k">Type</p>${esc(p.kind)}</div><div><p class="k">Status</p>${p.sample ? "Concept" : `Built, ${esc(p.label.toLowerCase())}`}</div><div><p class="k">Tech stack</p><div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div></div></div>
       <div class="media in">${sceneHTML(p)}</div>
-      <div class="story"><h3>The problem</h3><p>${esc(p.problem)}</p>${p.demo ? `<h3>See it run</h3><figure class="pic"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${p.demo[1]}"><img src="${p.demo[0]}" width="${p.demo[2]}" height="${p.demo[3]}" loading="lazy" alt="${esc(p.demo[4])}"></picture></figure>` : ""}${p.compare ? `<h3>See it run</h3><div class="try"><div role="group" aria-label="${esc(p.compare)}">${filmHTML(50)}<input type="range" min="0" max="100" step="0.5" value="50" aria-label="Slide between the shaky and the steady video"></div><p class="note"><button class="btn" aria-pressed="false">Pause</button>Drag across the picture.</p></div>` : ""}<h3>How it works</h3><ol>${p.steps.map(([a, b]) => `<li><div><strong>${esc(a)}</strong><p>${esc(b)}</p></div></li>`).join("")}</ol>${p.diagram ? `<h3>${esc(p.diagramTitle || "Where it runs")}</h3><figure class="pic wide" tabindex="0" role="group" aria-label="Picture, scrolls sideways on small screens"><img src="${p.diagram[0]}" width="${p.diagram[1]}" height="${p.diagram[2]}" loading="lazy" alt="${esc(p.diagram[3])}"></figure>` : ""}<h3>Choices, and what they cost</h3><dl>${p.choices.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${p.gallery ? `<h3>${esc(p.galleryTitle || "What else you can ask")}</h3><div class="shots">${p.gallery.map(([s, t, a, h = 700]) => `<figure class="pic"><img src="${s}" width="1120" height="${h}" loading="lazy" alt="${esc(a)}"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>` : ""}${p.results ? `<h3>How I tested it</h3><div><p>${esc(p.results.intro)}</p><table class="res"><thead><tr>${p.results.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.results.rows.map(([a, ...b]) => `<tr><th scope="row">${esc(a)}</th>${b.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">${esc(p.results.note)}</p></div>` : `<h3>What I would measure${p.sample ? "" : " next"}</h3><p>${esc(p.measure)}</p>`}${p.fine ? `<p class="note fine">${esc(p.fine)}</p>` : ""}</div><button class="next" data-open="${next.id}"><span><small>Next project</small>${esc(next.name)}</span><svg width="34" height="34" aria-hidden="true"><use href="#arrow"/></svg></button>`;
+      <div class="story"><h3>The problem</h3><p>${esc(p.problem)}</p>${p.demo ? `<h3>See it run</h3><figure class="pic"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${p.demo[1]}"><img src="${p.demo[0]}" width="${p.demo[2]}" height="${p.demo[3]}" loading="lazy" alt="${esc(p.demo[4])}"></picture></figure>` : ""}${p.compare ? `<h3>See it run</h3><div class="try"><div role="group" aria-label="${esc(p.compare)}">${filmHTML(50)}<input type="range" min="0" max="100" step="0.5" value="50" aria-label="Slide between the shaky and the steady video"></div><p class="note"><button class="btn" aria-pressed="false">Pause</button>Drag across the picture.</p></div>` : ""}<h3>How it works</h3><ol>${p.steps.map(([a, b]) => `<li><div><strong>${esc(a)}</strong><p>${esc(b)}</p></div></li>`).join("")}</ol>${p.diagram ? `<h3>${esc(p.diagramTitle || "Where it runs")}</h3><figure class="pic wide" tabindex="0" role="group" aria-label="Picture, scrolls sideways on small screens"><img src="${p.diagram[0]}" width="${p.diagram[1]}" height="${p.diagram[2]}" loading="lazy" alt="${esc(p.diagram[3])}"></figure>` : ""}<h3>Choices, and what they cost</h3><dl>${p.choices.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${p.gallery ? `<h3>${esc(p.galleryTitle || "What else you can ask")}</h3><div class="shots">${p.gallery.map(([s, t, a, h = 700]) => `<figure class="pic"><img src="${s}" width="1120" height="${h}" loading="lazy" alt="${esc(a)}"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>` : ""}${p.results ? `<h3>How I tested it</h3><div><p>${esc(p.results.intro)}</p><table class="res"><thead><tr>${p.results.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.results.rows.map(([a, ...b]) => `<tr><th scope="row">${esc(a)}</th>${b.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">${esc(p.results.note)}</p></div>` : `<h3>What I would measure${p.sample ? "" : " next"}</h3><p>${esc(p.measure)}</p>`}${p.fine ? `<p class="note fine">${esc(p.fine)}</p>` : ""}</div><button class="next" data-open="${next.id}"><span><small>Next project<span class="swipe"> · or swipe</span></small>${esc(next.name)}</span><svg width="34" height="34" aria-hidden="true"><use href="#arrow"/></svg></button>`;
     if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; stop = play($(".scene", sheet), id); tryFilm($(".try", sheet));
   };
   if (!document.startViewTransition || still.matches || swap) { fill(); if (swap) enter($(".s-head", sheet), { opacity: 0, transform: "translateY(6px)" }, 500); return; }
@@ -283,6 +299,7 @@ $("#sheet").addEventListener("close", () => stop());
 $(".strap span").textContent = "YASH PATEL  ·  AI ENGINEER  ·  ".repeat(3);
 if (SITE.portrait) $("#face").innerHTML = `<img draggable="false" src="${SITE.portrait}" alt="Portrait of ${SITE.name}">`;
 else { $("#face").innerHTML = '<canvas width="420" height="480" role="img" aria-label="Placeholder where a portrait will go"></canvas>'; const c = $("#face canvas").getContext("2d"), g = c.createLinearGradient(0, 0, 0, 480); [["#ffb35c", 0], ["#ff6a45", 0.55], ["#8a2f6b", 1]].forEach(([k, s]) => g.addColorStop(s, k)); c.fillStyle = g; c.fillRect(0, 0, 420, 480); c.fillStyle = "#1a0f14"; for (let y = 5; y < 480; y += 10) for (let x = 5; x < 420; x += 10) { const head = Math.hypot((x - 210) / 82, (y - 190) / 104), body = Math.hypot((x - 210) / 178, (y - 500) / 190), d = Math.min(head, body); if (d < 1) { c.beginPath(); c.arc(x, y, 1.6 + (1 - d) * 3.6 + (x < 210 ? 0.9 : 0), 0, 7); c.fill(); } } }
+$("#b-rows").innerHTML = BADGE.map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join("");
 $("#gh").href = $("#gh2").href = SITE.github; $("#li").href = $("#li2").href = SITE.linkedin; $$("#gh, #gh2, #li, #li2").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
 {
   addEventListener("dragstart", (e) => { if (e.target.closest?.("img, #badge")) e.preventDefault(); }); // no ghost copy of the photo
@@ -312,14 +329,24 @@ $("#jobs").innerHTML = EXPERIENCE.map((j) => `<article class="job"><div><h3>${es
 const COVER = ['<rect x="20" y="70" width="120" height="70" rx="12"/><rect x="170" y="40" width="110" height="60" rx="12"/><rect x="170" y="125" width="110" height="60" rx="12"/><path d="M140 105C160 105 150 70 170 70M140 105C160 105 150 155 170 155" fill="none"/><path d="M196 155l14 14 28-28" fill="none" stroke-width="5"/>', [0, 1, 2, 3, 4].map((i) => `<rect x="${40 + i * 34}" y="${36 + i * 22}" width="120" height="${36 + (i % 2) * 16}" rx="7"/>`).join(""), Array.from({ length: 24 }, (_, i) => `<circle cx="${50 + (i % 6) * 40}" cy="${50 + Math.floor(i / 6) * 38}" r="${i === 9 || i === 16 ? 15 : 11}" ${i === 9 || i === 16 ? 'style="fill:#fff"' : ""}/>`).join(""), '<rect x="70" y="20" width="170" height="190" rx="8"/><rect x="86" y="36" width="138" height="24"/><rect x="86" y="72" width="62" height="64"/><rect x="160" y="72" width="64" height="64"/><rect x="86" y="148" width="138" height="40"/>'];
 $("#posts").innerHTML = WRITING.map((w, i) => `<article class="post" style="--a:${w.colors[0]};--b:${w.colors[1]}"><div class="cover" aria-hidden="true">${esc(w.word)}<svg viewBox="0 0 300 210">${COVER[i % 4]}</svg></div><p class="k">${esc(w.topic)}${w.sample ? " · Sample" : ""}</p><h3>${esc(w.title)}</h3></article>`).join("");
 
-/* ---------- explore: notes on a string ---------- */
-const PAPER = ["#d9b98c", "#c4cfb0", "#e6dfd0", "#e3b7a0", "#b9cbd3"];
-let mine = []; try { mine = JSON.parse(localStorage.getItem("p2-notes")) || []; } catch {}
-const saveNotes = () => { try { localStorage.setItem("p2-notes", JSON.stringify(mine)); } catch {} };
-function drawNotes(fresh) { const all = [...RULES.map((t) => [t]), ...mine.map((t, i) => [t, i])]; $("#notes").innerHTML = all.map(([t, i], k) => `<div class="slip ${fresh && i === mine.length - 1 ? "new" : ""}" style="--r:${[-3, 2, -1.4, 3, -2][k % 5]}deg;--p:${PAPER[k % 5]}">${esc(t)}${i !== undefined ? `<button data-unpin="${i}" aria-label="Remove note: ${esc(t)}">Remove</button>` : ""}</div>`).join(""); $("#notes").style.setProperty("--rope", `${$("#notes").scrollWidth}px`); if (fresh) $("#notes").scrollLeft = 1e5; }
-drawNotes();
-$("#pin").onsubmit = (e) => { e.preventDefault(); const v = $("#pin-text").value.trim(); if (!v) return; mine.push(v); saveNotes(); $("#pin-text").value = ""; drawNotes(true); };
-$("#notes").onclick = (e) => { const b = e.target.closest("[data-unpin]"); if (b) { mine.splice(+b.dataset.unpin, 1); saveNotes(); drawNotes(); } };
+/* ---------- explore: the wall. Notes are public GitHub issues that carry the "wall" label, which only Yash can add. ---------- */
+{
+  const box = $("#notes"), text = $("#sign-text"), who = $("#sign-who"), by = (w) => `<footer>${w}</footer>`, split = (w = "") => { const [n, ...r] = w.trim().split(","); return [n.trim(), r.join(",").trim()]; }; let notes = [];
+  const draw = () => {
+    const t = text.value.trim(), mine = t ? `<article class="slip draft"><p>${esc(t)}</p>${by(`<b>${esc(split(who.value)[0] || "Your name")}</b><small>${esc(split(who.value)[1] || "Your designation")}</small>`)}</article>` : "";
+    box.innerHTML = mine + [...RECS, ...notes].map((n) => `<article class="slip"><p>${esc(n.text)}</p>${by(`<b>${esc(n.who)}</b>${n.role ? `<small>${esc(n.role)}</small>` : ""}`)}</article>`).join("");
+  };
+  const body = () => `${text.value.trim()}${who.value.trim() ? `\n\n— ${who.value.trim()}` : ""}`, ready = () => { if (text.value.trim()) return true; text.focus(); return false; };
+  text.oninput = who.oninput = () => { draw(); box.scrollTo({ left: 0 }); }; draw();
+  $("#sign").onsubmit = (e) => { e.preventDefault(); if (ready()) open(`https://github.com/${WALL.repo}/issues/new?title=${encodeURIComponent("A note for the wall")}&body=${encodeURIComponent(body())}`, "_blank", "noopener"); };
+  $("#sign-mail").onclick = () => { if (ready()) location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("A note for your wall")}&body=${encodeURIComponent(body())}`; };
+  once($("#t-wall"), async () => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${WALL.repo}/issues?labels=${WALL.label}&state=all&per_page=30`); if (!r.ok) return;
+      notes = (await r.json()).filter((i) => !i.pull_request && i.body?.trim()).map((i) => { const [, t, w] = i.body.trim().match(/^([\s\S]*?)(?:\n+— (.{1,60}))?$/); return { text: t.trim().slice(0, 240), who: split(w)[0] || "A visitor", role: split(w)[1] }; }); draw();
+    } catch {} // offline or blocked: the recommendations still show
+  }, { rootMargin: "600px 0px" });
+}
 
 /* ---------- the story: scroll moves one chatbot from demo to shipped ---------- */
 {
@@ -382,7 +409,7 @@ const HINTS = [["education", /\b(stud(y|ied|ies)|degree|college|university|educa
 function classify(q) { // the label decides the edge: a clear name on the page wins, then the kind of question, then the best text match
   const hits = search(q), named = CHUNKS.findIndex(([l, id]) => nodeOf(l, id) !== "about" && !/^(Tools|Education|Contact)/.test(l) && new RegExp(`\\b${l.split(" ")[0]}\\b`, "i").test(q));
   if (named > -1) return { node: nodeOf(CHUNKS[named][0], CHUNKS[named][1]), hit: named };
-  const tool = TOOLS.find(([t]) => (t === "TypeSafe JEV" && /\bjev\b/i.test(q)) || new RegExp(`(^|\\W)${t.replace(/[^\w ]/g, ".")}(\\W|$)`, "i").test(q)); if (tool) return { node: "skills", tool };
+  const tool = TOOLS.find(([t]) => new RegExp(`(^|\\W)${t.replace(/[^\w ]/g, ".")}(\\W|$)`, "i").test(q)); if (tool) return { node: "skills", tool };
   const hint = HINTS.find(([, r]) => r.test(q)); if (hint) return { node: hint[0] };
   return hits.length ? { node: nodeOf(CHUNKS[hits[0].i][0], CHUNKS[hits[0].i][1]), hit: hits[0].i } : { node: "contact", miss: true };
 }
@@ -395,7 +422,7 @@ const READ = {
   contact: () => ["#contact", `Yash is open to AI Engineer roles and project work. Email ${SITE.email}.`]
 };
 function readSection({ node, hit, tool, miss }) {
-  if (miss) return ["#contact", `That isn't on this page, so the graph sends you to Yash: ${SITE.email}.`];
+  if (miss) return ["#contact", `That isn't on this page. You can ask Yash directly: ${SITE.email}.`];
   if (tool) return ["#top", `Yes, ${tool[0]} is in Yash's toolkit, under ${tool[1].toLowerCase()}.`];
   return hit === undefined || CHUNKS[hit][0].startsWith("Tools") ? READ[node]() : [CHUNKS[hit][1], CHUNKS[hit][2]];
 }
@@ -410,10 +437,9 @@ function readSection({ node, hit, tool, miss }) {
     light("start"); await pause(160); if (old()) return; await flow("in", 260); if (old()) return;
     light("classify"); await pause(420); if (old()) return; await flow(`to-${r.node}`, 480); if (old()) return;
     light(r.node); await pause(300); if (old()) return; await flow(`from-${r.node}`, 420); if (old()) return;
-    light("answer"); out.innerHTML = `<b>${r.node}</b> <span></span>`; const s = $("span", out);
+    light("answer"); out.innerHTML = `<b>${r.node[0].toUpperCase() + r.node.slice(1)}</b><span></span>`; const s = $("span", out);
     if (still.matches || mine) s.textContent = text; else for (const w of text.split(" ")) { s.textContent += `${w} `; await wait(28); if (old()) return; }
     out.insertAdjacentHTML("beforeend", ` <a href="${go[0] === "#" ? go : "#work"}"${go[0] === "#" ? "" : ` data-case="${go}"`}>${go[0] === "#" ? "See the section" : "Open the project"}</a>`);
-    await flow("out", 240); if (old()) return; light("end");
   }
   async function demo() {
     const id = ++turn; if (still.matches) { field.placeholder = DEMO[0]; return run(DEMO[0], id); }
@@ -424,7 +450,7 @@ function readSection({ node, hit, tool, miss }) {
     }
   }
   const ask = (q) => { mine = true; out.setAttribute("aria-live", "polite"); field.value = q; run(q, ++turn); };
-  const stop = () => { if (!mine) { mine = true; turn++; clear(); out.textContent = "Type a question, or choose a node."; field.placeholder = "Ask anything about me"; } };
+  const stop = () => { if (!mine) { mine = true; turn++; clear(); out.textContent = "Type a question, or choose a topic."; field.placeholder = "Ask anything about me"; } };
   field.onfocus = stop; $("#g-form").onsubmit = (e) => { e.preventDefault(); const q = field.value.trim(); if (q) ask(q); else field.focus(); };
   box.onclick = (e) => { const n = e.target.closest("[data-ask]"); if (n) ask(ASK[n.dataset.ask]); };
   box.onkeydown = (e) => { const n = e.target.closest("[data-ask]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ask(ASK[n.dataset.ask]); } };
@@ -437,9 +463,9 @@ function readSection({ node, hit, tool, miss }) {
 const jump = (id) => () => $(id).scrollIntoView();
 const ACTIONS = [
   ...PROJECTS.map((p) => ({ g: "Projects", t: p.name, k: p.kind, d: p.blurb, c: p.tint[0] === "#0f3f4c" ? ["#58c8e2", "#0f3f4c"] : [p.accent, p.tint[0]], run: () => openCase(p.id) })),
-  ...[["Home", "#top", "Back to the opening screen"], ["Why an engineer", "#story", "From an easy demo to a safe product"], ["Work", "#work", "Projects I built, and concepts I'm exploring"], ["About", "#about", "Who I am, with a badge to flip"], ["Experience", "#experience", "Internships and education"], ...(WRITING.length ? [["Writing", "#writing", "Engineering notes"]] : []), ["Explore", "#explore", "Working rules and pinned notes"], ["Contact", "#contact", "Start a conversation"]].map(([t, h, d]) => ({ g: "Sections", t, k: "Section", d, c: ["#8d8a86", "#2b2b2f"], run: jump(h) })),
+  ...[["Home", "#top", "Back to the opening screen"], ["Why an engineer", "#story", "From an easy demo to a safe product"], ["Work", "#work", "Projects I built, and concepts I'm exploring"], ["About", "#about", "Who I am, with a badge to flip"], ["Experience", "#experience", "Internships and education"], ...(WRITING.length ? [["Writing", "#writing", "Engineering notes"]] : []), ["Explore", "#explore", "Ask a question, or leave a note"], ["Contact", "#contact", "Start a conversation"]].map(([t, h, d]) => ({ g: "Sections", t, k: "Section", d, c: ["#8d8a86", "#2b2b2f"], run: jump(h) })),
   { g: "Actions", t: "Ask this site", k: "Action", d: "Search the page with a question", c: ["#58c8e2", "#125a86"], run: () => openAsk() }, { g: "Actions", t: "Copy email", k: "Action", d: SITE.email, c: ["#ff7fa6", "#a32857"], run: () => copyMail() },
-  { g: "Actions", t: "Switch theme", k: "Action", d: "Swap light and dark", c: ["#ffb35c", "#5a2f12"], run: () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark") }, { g: "Actions", t: "Toggle sound", k: "Action", d: "Soft taps as you hover and click", c: ["#c9dc5e", "#4f7a1c"], run: toggleSound }
+  { g: "Actions", t: "Switch theme", k: "Action", d: "Swap light and dark", c: ["#ffb35c", "#5a2f12"], run: () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark") }, { g: "Actions", t: "Toggle sound", k: "Action", d: "Soft clicks as you use the site", c: ["#c9dc5e", "#4f7a1c"], run: toggleSound }
 ];
 let hits = [], sel = 0;
 function drawMenu() {
@@ -456,7 +482,7 @@ $("#hits").onpointermove = (e) => { const b = e.target.closest("[data-hit]"); if
 addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!$("dialog[open]")) openMenu(); } });
 
 /* ---------- contact, footer, theme ---------- */
-$("#wings").innerHTML = wingsArt(); whileVisible($("#field"), neurons($("#field")));
+$("#core").innerHTML = coreArt(); whileVisible($("#field"), neurons($("#field"), $("#core"))); $("#year").textContent = new Date().getFullYear();
 $("#mail").href = `mailto:${SITE.email}`; $("#copy").textContent = SITE.email;
 async function copyMail() { const b = $("#copy"); try { await navigator.clipboard.writeText(SITE.email); b.textContent = "Copied"; } catch { b.textContent = SITE.email; getSelection().selectAllChildren(b); return; } setTimeout(() => { b.textContent = SITE.email; }, 1800); }
 $("#copy").onclick = copyMail;
@@ -470,6 +496,21 @@ $("#footer").addEventListener("focusin", () => { if (scrollY + innerHeight < doc
 if (!still.matches) { // the giant name rises letter by letter with the scroll
   const L = $$("#giant span"); let q = false; const rise = () => { q = false; const left = document.documentElement.scrollHeight - innerHeight - scrollY; if (left > innerHeight) return; const p = 1 - Math.min(1, left / 380); L.forEach((s, i) => { const t = Math.max(0, Math.min(1, p * 1.7 - i * 0.075)); s.style.transform = `translateY(${(1 - t) ** 2 * 105}%)`; }); };
   addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(rise); } }, { passive: true }); addEventListener("resize", rise); rise();
+}
+
+/* ---------- phones and tablets: a thumb bar, and swiping between case studies ---------- */
+if (matchMedia("(pointer: coarse)").matches) {
+  const bar = $("#thumb"), page = "https://yashpatel.work/"; document.documentElement.classList.add("touch"); bar.hidden = false; let hero = true, end = false; const set = () => bar.classList.toggle("up", !hero && !end);
+  onScreen($(".hero"), (v) => { hero = v; set(); }, { rootMargin: "-40% 0px 0px 0px" }); onScreen($("#contact"), (v) => { end = v || $("#contact").getBoundingClientRect().top < 0; set(); });
+  $("#th-ask").onclick = () => openAsk();
+  $("#th-save").onclick = () => { // a contact card the phone can add to its address book
+    const [first, last] = SITE.name.split(" "), card = ["BEGIN:VCARD", "VERSION:3.0", `N:${last};${first};;;`, `FN:${SITE.name}`, `TITLE:${SITE.role}`, `EMAIL;TYPE=INTERNET:${SITE.email}`, `URL:${page}`, `URL:${SITE.linkedin}`, "END:VCARD"].join("\r\n"), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([card], { type: "text/vcard" })); a.download = "Yash-Patel.vcf"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  $("#th-share").onclick = async () => { const t = $("#th-share span"); try { if (navigator.share) return await navigator.share({ title: `${SITE.name}, ${SITE.role}`, url: page }); await navigator.clipboard.writeText(page); t.textContent = "Link copied"; setTimeout(() => { t.textContent = "Share"; }, 1800); } catch {} };
+  const sheet = $("#sheet"); let from = null;
+  sheet.addEventListener("touchstart", (e) => { const p = e.touches[0]; from = e.touches.length > 1 || e.target.closest(".try, .pic.wide, input") || p.clientX < 28 || p.clientX > innerWidth - 28 ? null : [p.clientX, p.clientY, performance.now()]; }, { passive: true });
+  sheet.addEventListener("touchend", (e) => { if (!from) return; const p = e.changedTouches[0], dx = p.clientX - from[0], dy = p.clientY - from[1]; if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || performance.now() - from[2] > 700) return; const i = PROJECTS.findIndex((x) => x.id === sheet.dataset.id), n = PROJECTS.length; buzz(12); openCase(PROJECTS[(i + (dx < 0 ? 1 : n - 1)) % n].id); enter($(".media", sheet), { transform: `translateX(${dx < 0 ? 60 : -60}px)`, opacity: 0 }, 420); });
 }
 
 /* ---------- shared clicks and scroll reveals ---------- */
